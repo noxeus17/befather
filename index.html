@@ -1,204 +1,331 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Fatherhood</title>
-<meta name="claude:search" content="Fatherhood adalah game simulasi kehidupan 2D tentang seorang ayah baru di Indonesia. Pemain memilih tindakan lewat bubble dialog selama 90 hari: mengurus bayi, istri, pekerjaan, dan keuangan dalam Rupiah. Mirip life sim dan visual novel berbasis keputusan.">
+<html lang="id">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#172b3a">
+<meta name="description" content="Rumah untuk Kita — game cerita interaktif tentang keluarga, pilihan, dan masa depan.">
+<title>Rumah untuk Kita — Interactive Story</title>
 <style>
-:root{--bg:#e6edf0;--fg:#1d2b35;--card:#f7fafb;--mut:#5f7380;--line:#c3d0d8;--acc:#e8a634;--floor:#d3dcc6;--wall:#b4c4d2;--ink:#23323d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f161b;--fg:#e4edf1;--card:#18232b;--mut:#8ea3af;--line:#2b3b46;--floor:#33402f;--wall:#26394a;--ink:#e4edf1}}
-:root[data-theme=dark]{--bg:#0f161b;--fg:#e4edf1;--card:#18232b;--mut:#8ea3af;--line:#2b3b46;--floor:#33402f;--wall:#26394a;--ink:#e4edf1}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:500 15px/1.45 Nunito,system-ui,sans-serif}
-[hidden]{display:none!important}
-#app{max-width:520px;margin:0 auto;padding:12px}
-h1{font-size:40px;margin:8px 0 2px;font-weight:800;letter-spacing:-1px}
-.m{color:var(--mut);margin:0 0 12px}
-button{font:inherit;cursor:pointer;color:var(--fg)}
-.job{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
-.job b{font-size:17px}.job:hover,.job:focus-visible{border-color:var(--acc);outline:none}
-.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 8px;font-weight:800}
-#room{position:relative;width:100%;aspect-ratio:16/10;background:var(--floor);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
-.wall{position:absolute;left:0;right:0;top:0;height:30%;background:var(--wall);border-bottom:3px solid var(--ink)}
-.part{position:absolute;left:68%;top:0;width:3px;height:44%;background:var(--ink)}
-.o{position:absolute;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,34px);cursor:pointer;text-align:center;line-height:1;background:none;border:0;padding:0;z-index:1}
-.o small{display:block;font:700 9px Nunito,sans-serif;color:var(--ink);opacity:.7}
-.c{position:absolute;transform:translate(-50%,-50%);font-size:clamp(24px,8vw,38px);transition:left .9s,top .9s,opacity .4s;pointer-events:none;z-index:3;line-height:1}
-#tb{position:absolute;transform:translate(-50%,-130%);background:var(--card);color:var(--fg);border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font:800 11px Nunito,sans-serif;z-index:4;white-space:nowrap;opacity:0;transition:opacity .3s,left .9s,top .9s}
-#night{position:absolute;inset:0;background:#0a1030;opacity:0;transition:opacity .8s;pointer-events:none;z-index:5}
-#say,#ask{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
-#say{border-radius:14px 14px 14px 3px}.d{color:var(--mut);font-size:13px;margin-top:3px}
-#ask{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:14px 14px 3px 14px;font-weight:700}
-#chs{display:flex;flex-direction:column;gap:7px;margin:10px 0}
-.ch{background:var(--card);border:2px solid var(--ink);border-radius:18px 18px 4px 18px;padding:9px 12px;text-align:left;font-weight:700}
-.ch:hover:not(:disabled),.ch:focus-visible{background:var(--acc);color:#1d2b35;outline:none}.ch:disabled{opacity:.5}
-#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
-.r{font-size:12px;font-weight:700}.r i{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:2px;overflow:hidden}.r i b{display:block;height:100%;transition:width .5s}
-.bar{display:flex;gap:8px;margin-top:10px}.bar button{flex:1;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
-.big{display:block;width:100%;padding:12px;border-radius:14px;border:2px solid var(--ink);background:var(--acc);color:#1d2b35;font-weight:800;margin-top:10px}
-@media (prefers-reduced-motion:reduce){.c,#tb,#night,.r i b{transition:none}}
-</style></head><body><div id="app">
-<div id="start"><h1>Fatherhood</h1><p class="m">Bayimu baru lahir dan kalian tinggal di sebuah kos. Selama 90 hari, kamu memilih, kehidupan berjalan sendiri. Pilih jalur kerjamu:</p><div id="jobs"></div><button class="big" id="cont" hidden></button></div>
-<div id="game" hidden>
-<div class="top"><span id="day"></span><span id="tm"></span><span id="mo"></span></div>
-<div id="room"><div class="wall"></div><div class="part"></div><div id="tb"></div><div class="c" id="wi">👩</div><div class="c" id="ba">👶</div><div class="c" id="fa">👨</div><div id="night"></div></div>
-<div id="say"></div><div id="ask"></div><div id="chs"></div>
-<div id="stats"></div>
-<div class="bar"><button id="skip">Lewati hari</button><button id="rst">Mulai ulang</button></div>
+:root{
+  --ink:#172b3a;--muted:#667784;--paper:#f4f0e8;--card:#fffdf8;--line:#e5ded1;
+  --teal:#2d756e;--teal2:#dceee8;--gold:#d39b45;--rose:#b96767;--shadow:0 12px 35px rgba(24,42,53,.12)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#e8eee9,#f5eee2 55%,#e9e3d8);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button{font:inherit}
+.app{max-width:1120px;margin:0 auto;padding:18px 18px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.brand{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#49616c}
+.brand span{display:block;font:italic 25px Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px}
+.top-actions{display:flex;gap:8px}
+.small-btn{border:1px solid #ccd5cf;background:#ffffffa8;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 12px system-ui;cursor:pointer}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.sidebar,.story-card{background:var(--card);border:1px solid #e7e0d4;border-radius:22px;box-shadow:var(--shadow)}
+.sidebar{padding:16px;position:sticky;top:12px}
+.profile-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.avatar-mini{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#d8e8df,#f4d8c8);display:grid;place-items:center;font-size:26px}
+.profile-head strong{display:block;font:700 14px system-ui}
+.profile-head small{color:var(--muted);font:12px system-ui}
+.stats{padding:13px 0 4px}
+.stat{margin:0 0 12px}
+.stat-top{display:flex;justify-content:space-between;gap:8px;font:12px system-ui;color:#52636d;margin-bottom:5px}
+.stat-top b{color:var(--ink)}
+.track{height:8px;border-radius:20px;background:#e9e8e1;overflow:hidden}
+.fill{height:100%;width:50%;border-radius:20px;background:var(--teal);transition:width .35s}
+.money{background:#edf5f0;border-radius:14px;padding:11px 12px;margin-top:10px}
+.money small{display:block;color:#58736a;font:11px system-ui}
+.money strong{font:700 20px system-ui;color:#245e54}
+.goal{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.goal h3{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#6b7c7e;margin:0 0 9px}
+.goal-row{display:flex;align-items:flex-start;gap:8px;font:12px/1.45 system-ui;color:#596971;margin:8px 0}
+.goal-row .dot{width:17px;height:17px;border-radius:50%;border:1px solid #aabbb1;flex:none;display:grid;place-items:center;font-size:10px}
+.goal-row.done{color:#2d756e}.goal-row.done .dot{background:#2d756e;color:white;border-color:#2d756e}
+.dayline{font:11px system-ui;color:#89949a;margin-top:13px}
+.story-card{overflow:hidden;min-height:680px;display:flex;flex-direction:column}
+.scene-top{padding:19px 24px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chapter{font:700 10px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.scene-title{font:italic 24px Georgia,serif;margin:5px 0 0}
+.time-pill{font:11px system-ui;color:#64747b;background:#f0f1eb;padding:7px 10px;border-radius:99px;white-space:nowrap}
+.stage{padding:18px 24px 6px;display:flex;align-items:stretch;justify-content:center;gap:12px;min-height:206px;background:radial-gradient(ellipse at 50% 100%,#f2e6d6 0%,#fbf8f1 65%)}
+.person{width:34%;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s;opacity:.48;transform:scale(.88)}
+.person.active{opacity:1;transform:scale(1)}
+.portrait{width:min(100%,170px);height:142px;border-radius:90px 90px 24px 24px;display:grid;place-items:center;position:relative;overflow:hidden;border:3px solid #fff;box-shadow:0 7px 20px #334b4b22;background:linear-gradient(145deg,#dcebe2,#f3d7c8);font-size:76px}
+.person.wife .portrait{background:linear-gradient(145deg,#f4e2dc,#d9e8df)}
+.person.friend .portrait{background:linear-gradient(145deg,#e8e0f1,#f5dfce)}
+.person.child .portrait{background:linear-gradient(145deg,#f8e8b9,#f3d8d1)}
+.person-name{font:700 11px system-ui;color:#63727a;margin-top:7px}
+.person.active .person-name{color:var(--teal)}
+.dialogue{padding:17px 24px 5px;max-width:780px;width:100%;margin:0 auto}
+.speaker{font:700 10px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
+.narration{font:17px/1.65 Georgia,serif;color:#283b45;white-space:pre-line}
+.subnote{font:italic 13px/1.5 Georgia,serif;color:#78858a;margin-top:9px}
+.choices{padding:17px 24px 23px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.choice{border:1px solid #d9e1d9;background:#fff;border-radius:14px;padding:13px 14px;text-align:left;cursor:pointer;transition:.18s;min-height:62px;color:var(--ink)}
+.choice:hover{border-color:var(--teal);background:#f2f8f4;transform:translateY(-1px)}
+.choice:active{transform:scale(.99)}
+.choice .num{font:700 10px system-ui;color:var(--teal);display:block;margin-bottom:5px}
+.choice strong{font:15px/1.35 Georgia,serif;font-weight:normal}
+.choice small{display:block;color:#7b898d;font:11px/1.4 system-ui;margin-top:5px}
+.footer{padding:0 24px 17px;display:flex;justify-content:space-between;align-items:center;color:#9aa2a1;font:10px system-ui}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#1e3a42;color:white;padding:11px 16px;border-radius:99px;font:12px system-ui;transition:.25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#142630aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.overlay.show{display:flex}
+.modal{background:#fffdf8;border-radius:22px;max-width:500px;width:100%;padding:25px;box-shadow:0 25px 80px #0004}
+.modal h2{font:italic 28px Georgia;margin:0 0 10px}
+.modal p{font:15px/1.6 Georgia;color:#50616a}
+.modal button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font:600 13px system-ui}
+@media(max-width:760px){
+ .app{padding:10px 10px 22px}.top{margin-bottom:10px}.brand span{font-size:22px}
+ .layout{grid-template-columns:1fr;gap:10px}.sidebar{position:static;padding:12px}
+ .profile-head{padding-bottom:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 13px;padding-top:10px}
+ .stat{margin-bottom:9px}.money{margin-top:2px}.goal{display:none}.dayline{margin-top:8px}
+ .story-card{min-height:calc(100dvh - 245px);border-radius:18px}
+ .scene-top{padding:15px 16px 10px}.scene-title{font-size:21px}
+ .stage{min-height:160px;padding:13px 10px 4px;gap:5px}
+ .portrait{height:112px;font-size:61px}.person{width:34%}.person-name{font-size:10px}
+ .dialogue{padding:13px 17px 4px}.narration{font-size:16px;line-height:1.55}
+ .choices{padding:14px 14px 17px;grid-template-columns:1fr;gap:8px}
+ .choice{min-height:0;padding:12px 13px}.footer{padding:0 16px 13px}
+}
+@media(min-width:761px) and (max-width:900px){.layout{grid-template-columns:235px 1fr}.sidebar{padding:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Interactive family story <span>Rumah untuk Kita</span></div>
+    <div class="top-actions">
+      <button class="small-btn" id="saveBtn">Simpan</button>
+      <button class="small-btn" id="resetBtn">Mulai ulang</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="profile-head"><div class="avatar-mini">👨🏻</div><div><strong>Arga Pratama</strong><small>Suami · Ayah · 27 tahun</small></div></div>
+      <div class="stats" id="stats"></div>
+      <div class="money"><small>UANG DI TABUNGAN</small><strong id="cash">Rp 0</strong></div>
+      <div class="goal">
+        <h3>Mimpi keluarga</h3>
+        <div class="goal-row" id="gjob"><span class="dot">1</span><span>Pekerjaan lebih baik dan penghasilan stabil</span></div>
+        <div class="goal-row" id="ghome"><span class="dot">2</span><span>Memiliki rumah sendiri</span></div>
+        <div class="goal-row" id="gvehicle"><span class="dot">3</span><span>Kendaraan keluarga yang lebih layak</span></div>
+        <div class="goal-row" id="gschool"><span class="dot">4</span><span>Pendidikan terbaik untuk anak</span></div>
+      </div>
+      <div class="dayline" id="dayline">Hari 1 · Awal perjalanan</div>
+    </aside>
+    <section class="story-card">
+      <div class="scene-top"><div><div class="chapter" id="chapter">Prolog</div><h1 class="scene-title" id="title">Dua Tangis, Satu Janji</h1></div><div class="time-pill" id="time">Malam hari</div></div>
+      <div class="stage" id="stage"></div>
+      <div class="dialogue">
+        <div class="speaker" id="speaker">Narasi</div>
+        <div class="narration" id="narration"></div>
+        <div class="subnote" id="subnote"></div>
+      </div>
+      <div class="choices" id="choices"></div>
+      <div class="footer"><span>Pilihanmu membentuk masa depan keluarga.</span><span id="progress">PROLOG</span></div>
+    </section>
+  </main>
 </div>
-<div id="end" hidden></div>
-</div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="endingTitle">Sebuah perjalanan</h2><p id="endingText"></p><button id="continueBtn">Lanjutkan</button></div></div>
 <script>
-const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1)),cl=v=>Math.max(0,Math.min(100,v));
-const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
-const PH=['Pagi','Siang','Sore','Malam','Tengah malam'],TM=['06.00','12.00','17.30','20.00','02.00'];
-const JOBS={honorer:{n:'Honorer',i:'🏢',d:'Gaji Rp2,6 juta per bulan. Jam kantor, tekanan atasan, masa depan tidak pasti.',pay:2600000},guru:{n:'Guru',i:'📚',d:'Gaji Rp3 juta per bulan. Jam mengajar, administrasi, tugas tambahan.',pay:3000000},wfh:{n:'WFH',i:'💻',d:'Kerja dari kos, dekat keluarga tapi gampang terganggu. Gaji tergantung kinerja.',pay:3200000},ojol:{n:'Ojol',i:'🏍️',d:'Penghasilan harian, waktu bebas, tapi ada bensin, servis, dan risiko jalanan.',pay:0}};
-const L={e:'Energi',s:'Stres',m:'Mood',c:'Bersih',bh:'Bayi',bd:'Kedekatan',wh:'Istri',wr:'Hubungan',p:'Kinerja',mt:'Motor'};
-const P={kasur:[16,52],boks:[40,50],mandi:[86,22],dapur:[84,74],meja:[58,76],pintu:[6,86],sofa:[30,80]};
-const OB=[['kasur','🛏️','Kasur'],['boks','🧺','Boks bayi'],['mandi','🚿','Kamar mandi'],['dapur','🍳','Dapur'],['meja','🪑','Meja'],['pintu','🚪','Pintu'],['sofa','🛋️','Sofa']];
-const WS=['dapur','kasur','dapur','meja','kasur'];
-let S=null,busy=false,over=false,evOpen=false;
-
-function apply(f){const t=[];for(const k in f){if(k=='note')continue;if(k=='mo'){S.money+=f.mo;t.push(rp(f.mo))}else{const o=S[k];S[k]=cl(o+f[k]);if(S[k]!=o)t.push(L[k]+' '+(f[k]>0?'+':'')+(S[k]-o))}}return t.join(' · ')}
-function pos(el,sp,dx=0,dy=0){el.style.left=(P[sp][0]+dx)+'%';el.style.top=(P[sp][1]+dy)+'%'}
-
-function acts(){const j=S.job,p=S.ph,A=[];
-if(p==0)return[
-{t:'Gendong bayi dan bantu istri',sp:'boks',carry:1,say:'Kamu menggendong si kecil sambil menanyakan apa yang istri butuhkan.',fx:()=>({bd:4,bh:2,wh:3,wr:3,e:-8})},
-{t:'Mandi dan sarapan',sp:'mandi',say:'Air dingin menyegarkan kepalamu. Sarapan sederhana sudah menunggu.',fx:()=>({c:25,e:6,m:3,mo:-15000})},
-{t:'Cuci popok dan beres-beres',sp:'dapur',say:'Tumpukan cucian pelan-pelan berkurang. Istri tersenyum lelah.',fx:()=>({wh:4,wr:3,e:-8,c:-5})},
-{t:'Langsung berangkat kerja',sp:'pintu',say:'Kamu berangkat lebih awal, sarapan terlewat.',fx:()=>({p:2,s:2,c:-3,wr:-1})}];
-if(p==1){
-if(j=='ojol')return[
-{t:'Narik seharian',sp:'pintu',away:1,say:'Kamu keliling kota dari pesanan ke pesanan sampai petang.',fx:()=>{const o={mo:rnd(110,170)*1000-35000,e:-22,s:8,mt:-5,m:-2};if(Math.random()<.04+(S.mt<35?.08:0)){o.mo-=300000;o.s+=12;o.mt-=15;o.note='Motor tergelincir di jalan basah. Tidak parah, tapi biaya dan rasa takutnya menempel.'}return o}},
-{t:'Narik setengah hari',sp:'pintu',away:1,say:'Beberapa pesanan lancar, lalu kamu memilih pulang lebih cepat.',fx:()=>({mo:rnd(60,90)*1000-18000,e:-12,s:3,mt:-2})},
-{t:'Servis motor lalu pulang',sp:'pintu',away:1,say:'Montir mengganti oli dan mengencangkan rantai. Motor terasa lebih tenang.',fx:()=>({mo:-80000,mt:35,e:-4,s:-2})}];
-const W=j=='guru'?['Mengajar penuh dan siapkan materi','Mengajar secukupnya']:['Kerja fokus, selesaikan tugas','Kerja santai, jaga tenaga'];
-if(j=='wfh')return[
-{t:'Kerja fokus, pintu ditutup',sp:'meja',say:'Layar penuh jendela kerja. Dari balik pintu, bayi sempat menangis.',fx:()=>({p:7,s:6,e:-14,wr:-2,bd:-1})},
-{t:'Kerja sambil jaga bayi',sp:'meja',say:'Kamu mengetik dengan satu tangan dan menimang dengan tangan lain.',fx:()=>({p:2,s:4,e:-12,bd:3,wh:3})},
-{t:'Istirahat dan bantu keluarga',sp:'boks',say:'Target ditunda. Rumah terasa lebih ringan.',fx:()=>({p:-6,s:-4,e:-3,bd:4,wh:5,wr:3})}];
-return[
-{t:W[0],sp:'pintu',away:1,say:'Seharian kamu tenggelam dalam pekerjaan.',fx:()=>({p:6,s:8,e:-15,m:-2})},
-{t:W[1],sp:'pintu',away:1,say:'Hari berjalan datar. Tidak ada yang istimewa, tidak ada yang rusak.',fx:()=>({p:1,s:2,e:-8})},
-{t:'Izin pulang, urus keluarga',sp:'boks',say:'Kamu izin setengah hari. Atasan mengerutkan dahi.',fx:()=>({p:-8,s:-3,e:-4,bd:4,wh:4,wr:3})}]}
-if(p==2)return[
-{t:'Langsung gendong bayi',sp:'boks',carry:1,say:'Tangisnya mereda di dadamu. Istri menarik napas panjang.',fx:()=>({bd:5,bh:2,wh:3,e:-6,s:-2,c:-4})},
-{t:'Mandi dulu, baru ke bayi',sp:'mandi',say:'Bersih dan segar, tapi tangis bayi terdengar dari luar.',fx:()=>({c:25,e:4,s:-4,m:3,bh:-1,wr:-1})},
-{t:'Tanya kondisi istri',sp:'dapur',say:'Kamu duduk di sampingnya dan mendengarkan cerita harinya.',fx:()=>({wr:7,wh:3,m:3,e:-3})},
-{t:'Istirahat 20 menit',sp:'kasur',say:'Kamu memejamkan mata sebentar. Dua puluh menit terasa pendek.',fx:()=>({e:10,s:-6,wh:-2,wr:-2,bh:-1})},
-{t:'Ambil kerjaan sampingan',sp:'meja',say:'Laptop dibuka lagi. Uang tambahan, tenaga berkurang.',fx:()=>({mo:80000,e:-14,s:6,wr:-3,bd:-2})}];
-if(p==3)return[
-{t:'Makan malam bareng istri',sp:'meja',say:'Nasi hangat dan obrolan pelan di bawah lampu kos.',fx:()=>({wr:5,m:4,e:4,wh:2,mo:-30000})},
-{t:'Bersihkan rumah',sp:'dapur',say:'Lantai disapu, piring dicuci. Istri tak perlu menyentuh apa pun.',fx:()=>({bh:3,wh:4,e:-8})},
-{t:'Main dan bacakan cerita ke bayi',sp:'boks',carry:1,say:'Bayi menatapmu lekat-lekat seolah paham semuanya.',fx:()=>({bd:6,m:5,e:-5})},
-{t:'Ngobrol dari hati ke hati',sp:'kasur',say:'Kalian bicara soal takut, lelah, dan harapan.',fx:()=>({wr:8,s:-5,m:4,e:-3})},
-{t:'Me time sambil main HP',sp:'sofa',say:'Sejam hilang di layar. Kepala ringan, tapi rumah sepi.',fx:()=>({s:-10,m:5,e:2,wr:-3,wh:-2})}];
-if(!S.wake)return[{t:'Tidur',sp:'kasur',say:'Rumah senyap. Kamu tidur nyenyak sampai subuh.',fx:()=>({e:28,s:-6,m:3})}];
-return[
-{t:'Tenangkan bayi sendiri',sp:'boks',carry:1,say:'Kamu berjalan pelan di kamar sempit itu sampai tangisnya habis. Istri tertidur.',fx:()=>({e:8,bd:4,bh:1,wh:7,s:2})},
-{t:'Bangunkan istri',sp:'kasur',say:'Istri bangun dengan mata berat dan menyusui bayi.',fx:()=>({e:18,wh:-6,wr:-2,bd:1})},
-{t:'Pura-pura tidur',sp:'kasur',say:'Kamu menarik selimut. Tangisnya terdengar lama sekali.',fx:()=>{S.pend.push({d:S.day+2,id:'upset'});return{e:20,bd:-5,bh:-3,wr:-5,wh:-6}}}]}
-
-const E={
-sick:{w:()=>.05+(S.bh<50?.12:0)+(S.c<30?.03:0),q:'Dahi bayi terasa hangat dan ia rewel sejak tadi. Sepertinya demam.',o:[
-{t:'Bawa ke puskesmas',say:'Dokter memberi obat dan menenangkanmu: demam biasa.',fx:()=>({mo:-150000,bh:25,e:-8,bd:3})},
-{t:'Beli obat di warung',say:'Obat penurun panas diminum. Semoga cukup.',fx:()=>({mo:-40000,bh:8,s:4})},
-{t:'Tunggu saja semalam',say:'Kamu berjaga sambil mengompres. Cemas sampai pagi.',fx:()=>({bh:-12,s:8,e:-10,wr:-3})}]},
-moto:{w:()=>j('ojol')?.03+(S.mt<40?.15:0)+(S.mt<20?.2:0):0,q:'Motor mendadak mogok di pinggir jalan.',o:[
-{t:'Servis sekarang',say:'Montir bilang untung cepat dibawa.',fx:()=>({mo:-250000,mt:50,e:-5})},
-{t:'Dipaksa jalan dulu',say:'Motor meraung dan tersendat. Kamu terus berdoa.',fx:()=>({mt:-10,s:8,mo:-30000})}]},
-extra:{w:()=>j('ojol')?0:.07,q:'Atasan memberimu pekerjaan tambahan yang mendadak.',o:[
-{t:'Terima dan kerjakan',say:'Kamu lembur kecil. Atasan mencatatnya.',fx:()=>({p:8,s:8,e:-10,wr:-2})},
-{t:'Tolak dengan sopan',say:'Atasan diam sebentar, lalu mengangguk dingin.',fx:()=>({p:-4,s:-2})}]},
-wneed:{w:()=>.07+(S.wh<40?.1:0),q:'Istri tampak lemas dan memegangi punggungnya.',o:[
-{t:'Pijat dan ambilkan minum',say:'Ia memejamkan mata dan berbisik terima kasih.',fx:()=>({wh:10,wr:6,e:-6})},
-{t:'Antar periksa ke bidan',say:'Bidan bilang ia kurang istirahat dan perlu dibantu lebih banyak.',fx:()=>({mo:-100000,wh:18,wr:5,e:-6})},
-{t:'Bilang nanti ya',say:'Ia hanya mengangguk. Matanya tidak.',fx:()=>({wr:-8,wh:-3})}]},
-bill:{w:()=>.05,q:'Tagihan listrik dan atap kos yang bocor datang bersamaan.',o:[
-{t:'Bayar dan perbaiki',say:'Dompet menipis, tapi kasur kering.',fx:()=>({mo:-200000,s:3})},
-{t:'Tunda dulu',say:'Ember menampung tetes air semalaman.',fx:()=>({s:6,wr:-2,bh:-2})}]},
-invite:{w:()=>.05,q:'Ada undangan hajatan keluarga besar akhir pekan ini.',o:[
-{t:'Datang bawa bayi',say:'Semua bergantian menimang bayimu. Amplop terasa tipis.',fx:()=>({mo:-150000,m:8,e:-10,wr:3})},
-{t:'Tidak datang',say:'Kamu kirim pesan maaf. Terasa tidak enak.',fx:()=>({m:-3,s:2})}]},
-offer:{w:()=>.03,q:'Teman menawarkan kerja sampingan online dengan bayaran lumayan.',o:[
-{t:'Ambil',say:'Malam-malammu tersita, tapi dapur lebih tenang.',fx:()=>({mo:300000,s:10,e:-10,wr:-3})},
-{t:'Tolak',say:'Kamu memilih tidur cukup.',fx:()=>({s:-2,e:3})}]},
-mile:{w:()=>.06,q:'Bayimu tersenyum untuk pertama kalinya, tepat saat menatapmu.',o:[{t:'Abadikan di ingatan',say:'Lelah seminggu menguap.',fx:()=>({bd:5,m:10,s:-6})}]},
-exh:{q:'Kepalamu berat dan pandangan berputar. Tubuhmu meminta berhenti.',o:[
-{t:'Istirahat paksa',say:'Kamu berbaring dan membiarkan istri memegang kendali sebentar.',fx:()=>({e:25,wh:-4,p:-3})},
-{t:'Kopi pahit dan lanjut',say:'Jantung berdebar, mata terbuka, hati tidak tenang.',fx:()=>({e:12,s:10,m:-4})}]},
-outb:{q:'Tangis bayi, tagihan, dan deadline menumpuk. Suaramu meninggi pada istri.',o:[
-{t:'Minta maaf langsung',say:'Kamu menunduk dan minta maaf. Ia diam, lalu menggenggam tanganmu.',fx:()=>({wr:2,s:-10,m:-2})},
-{t:'Diam dan menjauh',say:'Pintu ditutup pelan. Jarak itu tidak ikut hilang.',fx:()=>({wr:-8,s:-5})}]},
-aq:{q:'Hari ketujuh. Keluarga bertanya soal aqiqah.',o:[
-{t:'Syukuran sederhana',say:'Doa, nasi kotak, dan senyum keluarga.',fx:()=>({mo:-400000,m:5,wr:3})},
-{t:'Doa bersama saja',say:'Hanya kalian bertiga dan seorang tetangga. Hangat dan murah.',fx:()=>({mo:-100000,m:2})},
-{t:'Tunda dulu',say:'Kamu bilang belum ada rezeki. Istri mengangguk, kecewa.',fx:()=>({m:-4,wr:-3,s:3})}]},
-upset:{q:'Istri akhirnya bicara: malam itu ia mendengar bayi menangis dan kamu tidak bangun.',o:[
-{t:'Minta maaf dan janji bantu',say:'Ia tidak langsung luluh, tapi menghargai kejujuranmu.',fx:()=>({wr:6,s:-3})},
-{t:'Bela diri karena capek',say:'Kalian berdua capek. Tidak ada yang menang.',fx:()=>({wr:-8,s:6})}]}};
-function j(x){return S.job==x}
-
-function pickEvent(){if(S.ph<1||S.ph>3)return null;const k=S.day*10+S.ph;if(S.chk===k)return null;S.chk=k;
-const pi=S.pend.findIndex(p=>p.d<=S.day);if(pi>=0)return E[S.pend.splice(pi,1)[0].id];
-if(S.day==7&&S.ph==3&&!S.aq){S.aq=1;return E.aq}
-if(S.e<20&&Math.random()<.5)return E.exh;if(S.s>85&&Math.random()<.5)return E.outb;
-const ks=Object.keys(E).filter(i=>E[i].w),ws=ks.map(i=>E[i].w()),sum=ws.reduce((a,b)=>a+b,0);
-if(Math.random()>=sum*.4)return null;let r=Math.random()*sum;for(let i=0;i<ks.length;i++){if((r-=ws[i])<=0)return E[ks[i]]}return null}
-
-function endDay(){const J=JOBS[S.job],n=[];S.money-=60000;n.push('makan dan popok -Rp60.000');
-if(S.day%30==0){S.money-=700000;n.push('kos -Rp700.000');if(J.pay){const pay=S.job=='wfh'?J.pay*(.6+S.p/250):J.pay;S.money+=pay;n.push('gaji +'+rp(pay))}}
-apply({c:-8,bh:-3,wh:-1,mt:S.job=='ojol'?-1:0,p:S.job=='ojol'?0:-1});S.note='Hari berganti ('+n.join(', ')+').'}
-function adv(){S.ph++;if(S.ph>4){endDay();S.ph=0;S.day++;S.fp='kasur';S.hid=false}
-if(S.ph==2&&S.hid){S.fp='pintu';S.hid=false}
-if(S.ph==4)S.wake=Math.random()<.55+(S.bh<50?.2:0)}
-function checkEnd(){if(S.day>90)return fin('tamat');if(S.money<-1500000)return fin('utang');if(S.wr<=0)return fin('pisah');if(S.bh<=0)return fin('sakit');if(S.job!='ojol'&&S.p<=0)return fin('pecat');return false}
-
-function setScene(){const fa=$('fa'),wi=$('wi'),ba=$('ba');$('night').style.opacity=[0,0,.15,.4,.6][S.ph];
-fa.textContent=S.c<35?'🧔':'👨';pos(fa,S.fp,-5,9);fa.style.opacity=S.hid?0:1;
-pos(wi,WS[S.ph],6,9);pos(ba,'boks',2,6);$('tb').style.opacity=0}
-function show(){$('day').textContent='Hari '+Math.min(S.day,90)+' / 90';$('tm').textContent=PH[S.ph]+', '+TM[S.ph];const m=$('mo');m.textContent=rp(S.money);m.style.color=S.money<0?'#d4574a':'';
-for(const k in L){const r=$('r_'+k);if(!r)continue;r.hidden=(k=='p'&&S.job=='ojol')||(k=='mt'&&S.job!='ojol');const v=k=='s'?100-S[k]:S[k];const b=r.querySelector('b');b.style.width=S[k]+'%';b.style.background='hsl('+v*1.2+' 55% 45%)'}}
-function say(t,d){$('say').innerHTML='<div>'+t+'</div>'+(d?'<div class="d">'+d+'</div>':'')}
-function ask(q,opts,fn){$('ask').textContent=q;const c=$('chs');c.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='ch';b.textContent=o.t;b.onclick=()=>fn(i);c.appendChild(b)})}
-function showAsk(){evOpen=false;const A=acts();let q=TM[S.ph]+'. '+['Pagi hari. Bayi mulai bergerak di boksnya.','Siang hari. Waktunya bekerja.','Sore hari. Kamu baru pulang.','Malam hari. Rumah mulai tenang.','Tengah malam.'][S.ph];
-if(S.ph==4)q+=S.wake?' Bayi menangis keras!':' Bayi tidur pulas.';
-if(S.bh<50)q+=' Bayi tampak rewel.';if(S.wh<40)q+=' Istri terlihat kelelahan.';if(S.e<30)q+=' Kamu hampir tidak punya tenaga.';if(S.s>70)q+=' Kepalamu penuh tekanan.';
-ask(q,A,onAct)}
-function enter(){if(over)return;save();const ev=pickEvent();if(!ev){showAsk();return}
-evOpen=true;ask('Kejadian: '+ev.q,ev.o,async i=>{if(busy)return;busy=true;const o=ev.o[i];$('chs').innerHTML='';const d=apply(o.fx());say(o.say,d);show();await sleep(500);busy=false;if(checkEnd())return;show();enter()})}
-async function onAct(i){if(busy||over)return;busy=true;const a=acts()[i];$('chs').innerHTML='';const fa=$('fa'),tb=$('tb');
-fa.style.opacity=1;pos(fa,a.sp,-5,9);tb.textContent=a.t;pos(tb,a.sp,-5,9);tb.style.opacity=1;if(a.carry)pos($('ba'),a.sp,-1,9);
-await sleep(1100);S.fp=a.sp;S.hid=!!a.away;if(S.hid)fa.style.opacity=0;tb.style.opacity=0;
-const f=a.fx(),d=apply(f);say(a.say+(f.note?' '+f.note:'')+(S.note?'':''),d);await sleep(700);
-adv();if(S.note){$('say').innerHTML+='<div class="d">'+S.note+'</div>';S.note=''}
-busy=false;if(checkEnd())return;setScene();show();enter()}
-function dflt(A){const p=S.ph;if(p==0)return 1;if(p==1)return S.e<30?1:0;if(p==2)return S.bh<45?0:(S.e<35?3:2);if(p==3)return S.wr<55?3:(S.bd<40?2:0);return 0}
-function auto(){if(busy||over)return;busy=true;const d=S.day;let n=0;
-while(!over&&S.day===d&&n++<14){const ev=pickEvent();if(ev){apply(ev.o[0].fx());if(checkEnd())return}
-const A=acts(),a=A[Math.min(dflt(A),A.length-1)];apply(a.fx());S.fp=a.sp;S.hid=!!a.away;adv();if(checkEnd())return}
-busy=false;say('Hari berlalu dalam rutinitas biasa.',S.note);S.note='';setScene();show();enter()}
-
-function save(){try{localStorage.setItem('fh1',JSON.stringify(S))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem('fh1'))}catch(e){return null}}
-function begin(s){S=s;over=false;busy=false;$('start').hidden=true;$('end').hidden=true;$('game').hidden=false;setScene();show();say('Kamu menatap bayi di boks kecil itu. Hidup baru dimulai.','');enter()}
-function newGame(job){try{localStorage.removeItem('fh1')}catch(e){}begin({day:1,ph:0,job,money:3000000,e:70,s:30,m:65,c:70,bh:80,bd:30,wh:55,wr:65,p:60,mt:70,fp:'kasur',hid:false,wake:false,pend:[],chk:0,aq:0,note:''})}
-function fin(t){over=true;try{localStorage.removeItem('fh1')}catch(e){}
-const sc=Math.round((S.wr+S.bd+S.wh+S.bh+S.m+(100-S.s)+S.e)/7);
-const T={tamat:['Sembilan puluh hari terlewati',sc>=70?'Rumah kecil kalian hangat. Kamu tidak sempurna, tapi hadir.':sc>=45?'Tidak semuanya berjalan baik, tapi kalian bertahan bersama.':'Kamu bertahan sampai akhir, tetapi harganya mahal bagi tubuh dan keluarga.'],
-utang:['Utang menenggelamkanmu','Cicilan dan kebutuhan bayi melampaui penghasilan. Kamu harus pulang meminta bantuan keluarga.'],
-pisah:['Istri pulang ke rumah orangtuanya','Terlalu banyak malam sunyi. Ia butuh waktu, dan pintu kos terasa luas.'],
-sakit:['Bayi dirawat lama di rumah sakit','Kamu menyadari kesehatan si kecil tidak boleh ditunda.'],
-pecat:['Kamu kehilangan pekerjaan','Kinerja merosot terlalu jauh. Kini kamu harus mencari jalan baru.']}[t];
-$('game').hidden=true;const e=$('end');e.hidden=false;
-e.innerHTML='<h1>'+T[0]+'</h1><p class="m">Hari '+Math.min(S.day,90)+' dari 90</p><div id="say">'+T[1]+'</div><div id="say"><div>Skor keluarga: <b>'+sc+'</b> / 100</div><div class="d">Tabungan akhir '+rp(S.money)+'. Hubungan '+S.wr+', kedekatan '+S.bd+', bayi '+S.bh+', istri '+S.wh+', stres '+S.s+'.</div></div><button class="big" id="again">Main lagi</button>';
-$('again').onclick=()=>{e.hidden=true;$('start').hidden=false;menu()};return true}
-function menu(){const c=load();const b=$('cont');b.hidden=!c;if(c){b.textContent='Lanjutkan: Hari '+c.day+', '+JOBS[c.job].n;b.onclick=()=>begin(c)}}
-
-for(const k in JOBS){const J=JOBS[k],b=document.createElement('button');b.className='job';b.innerHTML='<b>'+J.i+' '+J.n+'</b><div class="m" style="margin:0">'+J.d+'</div>';b.onclick=()=>newGame(k);$('jobs').appendChild(b)}
-OB.forEach(([k,ic,nm])=>{const o=document.createElement('button');o.className='o';o.innerHTML=ic+'<small>'+nm+'</small>';pos(o,k);o.onclick=()=>{if(busy||over||evOpen||!S)return;const i=acts().findIndex(a=>a.sp===k);if(i>=0)onAct(i)};$('room').insertBefore(o,$('tb'))});
-for(const k in L){const r=document.createElement('div');r.className='r';r.id='r_'+k;r.innerHTML=L[k]+'<i><b></b></i>';$('stats').appendChild(r)}
-$('skip').onclick=auto;$('rst').onclick=()=>{if(busy)return;over=true;$('game').hidden=true;$('start').hidden=false;menu()};
-menu();
-</script></body></html>
+const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,day:1,job:false,home:false,vehicle:false,school:false,flags:{},scene:"prolog"};
+let state = {...initial,flags:{}};
+const people = {
+ arga:{name:"Arga",emoji:"👨🏻",cls:""},
+ maya:{name:"Maya",emoji:"👩🏻",cls:"wife"},
+ rani:{name:"Rani",emoji:"🤰🏻",cls:"friend"},
+ bayi:{name:"Bayi kecil",emoji:"👶🏻",cls:"child"},
+ bos:{name:"Pak Dimas",emoji:"🧔🏻",cls:""},
+ ibu:{name:"Ibu",emoji:"👵🏻",cls:""}
+};
+const scenes = {
+ prolog:{chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Malam itu seharusnya menjadi malam yang sederhana. Arga dan Maya hanya berniat mengunjungi Rani, sahabat lama Maya, yang sedang menanti kelahiran anak pertamanya. Sebuah bingkisan kecil telah mereka siapkan—pakaian bayi, selimut lembut, dan doa-doa baik yang tak sempat diucapkan satu per satu.\n\nNamun hidup kadang mengubah arah tanpa meminta izin. Ketika Arga menyerahkan bingkisan kepada suami Rani, Maya tiba-tiba terdiam. Jemarinya mencengkeram lengan Arga. Rasa nyeri datang, mereda, lalu kembali lebih kuat. Kontraksi.\n\nKepanikan menyergap. Mereka berpamitan tergesa dan melaju menuju rumah sakit lain. Di sepanjang perjalanan, Arga menggenggam tangan Maya, berusaha terlihat tenang meski jantungnya berdegup tak karuan.",
+ note:"Dua keluarga. Dua persalinan. Satu malam yang akan mengubah segalanya.",choices:[
+  {label:"Genggam tangan Maya dan yakinkan bahwa kamu ada di sisinya.",desc:"Utamakan ketenangan dan kebersamaan.",next:"birth",effects:{mood:5}},
+  {label:"Atur napas, fokus menyetir, dan hubungi rumah sakit.",desc:"Tetap tenang di tengah keadaan darurat.",next:"birth",effects:{energy:-3,health:2}}
+ ]},
+ birth:{chapter:"Prolog · Lanjutan",title:"Satu Jam yang Berarti",time:"Menjelang dini hari",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Rumah sakit menyambut mereka dengan cahaya putih dan langkah-langkah cepat. Arga menunggu di luar ruang persalinan. Waktu terasa berjalan begitu lambat. Ia memandangi ponselnya, lalu menatap pintu yang tak kunjung terbuka.\n\nSatu jam sebelumnya, di rumah sakit yang berbeda, Rani telah lebih dulu melahirkan. Kini, setelah malam panjang yang terasa seperti seumur hidup, tangis bayi mereka sendiri akhirnya terdengar.\n\nSeorang perawat keluar membawa kabar bahwa Maya dan bayi mereka selamat. Arga masuk dengan mata berkaca-kaca. Di pelukan Maya, ada kehidupan kecil yang membuat dunia terasa jauh lebih luas—dan tanggung jawabnya terasa jauh lebih nyata.",
+ note:"Putramu lahir. Untuk sementara, namanya menjadi rahasia kecil yang akan kalian tentukan bersama.",choices:[
+  {label:"Peluk Maya dan ucapkan terima kasih karena telah berjuang.",desc:"Maya merasa didukung.",next:"promise",effects:{mood:8}},
+  {label:"Dekati bayi, lalu berjanji akan menjaga masa depannya.",desc:"Tekad baru tumbuh dalam dirimu.",next:"promise",effects:{mood:4,flags:{promise:true}}}
+ ]},
+ promise:{chapter:"Prolog · Janji",title:"Janji Seorang Ayah",time:"Pagi pertama",speaker:"Arga",active:"arga",other:"maya",
+ text:"Arga menatap wajah mungil di dalam selimut. Ia teringat rumah kontrakan yang sempit, pekerjaannya yang belum menentu, dan uang yang sering habis sebelum akhir bulan. Selama ini ia selalu berkata, 'Nanti kalau ada rezeki lebih.'\n\nPagi itu, kalimat tersebut tak lagi cukup. Ia tak bisa menjanjikan hidup tanpa kesulitan. Namun ia bisa menjanjikan sesuatu yang lebih penting: ia akan belajar, bekerja lebih keras dengan cara yang benar, dan menjadi pemimpin keluarga yang mau mendengar serta berubah menjadi lebih baik.\n\nMaya tersenyum lelah. Di luar jendela, matahari mulai naik. Perjalanan mereka baru saja dimulai.",
+ note:"Beberapa tahun kemudian, janji itu akan diuji oleh pilihan-pilihan kecil setiap hari.",choices:[
+  {label:"Mulai dengan membuat rencana keuangan bersama Maya.",desc:"Keterbukaan menjadi fondasi keluarga.",next:"home",effects:{mood:6,money:-20000,flags:{plan:true}}},
+  {label:"Berjanji akan mencari pekerjaan lebih baik secepatnya.",desc:"Ambisi tumbuh, tetapi jangan lupakan keluarga.",next:"home",effects:{energy:-2,flags:{ambitious:true}}}
+ ]},
+ home:{chapter:"Bab 1 · Tahun-tahun Awal",title:"Rumah Kecil, Mimpi Besar",time:"Tiga tahun kemudian · Pagi",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Tiga tahun berlalu. Putra kecil kalian, Nara, kini berlari ke sana kemari di rumah kontrakan dua petak. Dindingnya mulai kusam, atapnya bocor saat hujan deras, tetapi tawa Nara membuat tempat itu terasa hangat.\n\nArga bekerja sebagai staf gudang dengan penghasilan pas-pasan. Maya sesekali menerima pesanan kue dari tetangga. Setiap akhir bulan, mereka menghitung uang dengan hati-hati. Ada biaya kontrakan, makan, listrik, dan kebutuhan Nara.\n\nPagi ini, Maya meletakkan secangkir teh di meja. Ia membawa kabar bahwa biaya masuk kelompok bermain Nara akan naik semester depan. Arga tahu mereka harus mulai membuat keputusan yang lebih terarah.",
+ note:"Tujuan jangka panjang: penghasilan stabil, rumah sendiri, kendaraan yang layak, dan sekolah bagus untuk Nara.",choices:[
+  {label:"Bicarakan anggaran bulanan secara terbuka dengan Maya.",desc:"Mood +5 · Membuka pilihan perencanaan.",next:"budget",effects:{mood:5,flags:{openTalk:true}}},
+  {label:"Ambil lembur sebanyak mungkin mulai minggu ini.",desc:"Peluang uang lebih besar, energi berkurang.",next:"overtime",effects:{money:150000,energy:-15,hunger:-8}},
+  {label:"Cari informasi lowongan kerja yang lebih baik.",desc:"Membuka jalan karier baru.",next:"jobsearch",effects:{energy:-5,flags:{looking:true}}}
+ ]},
+ budget:{chapter:"Bab 1 · Keputusan",title:"Angka di Atas Meja",time:"Malam · Rumah kontrakan",speaker:"Maya",active:"maya",other:"arga",
+ text:"Maya membuka buku catatan kecil. Ia menulis penghasilan, kebutuhan pokok, biaya Nara, dan sisa uang yang bisa ditabung.\n\n'Kita tidak harus langsung punya semuanya, Mas,' katanya pelan. 'Aku cuma ingin kita tahu sedang berjalan ke mana. Kalau ada yang harus ditunda, kita putuskan bersama.'\n\nArga melihat angka-angka itu. Selama ini ia menganggap urusan uang sebagai beban yang harus ia pikul sendirian. Malam ini ia sadar, keluarga bukan berarti berjalan sendiri.",
+ note:"Kebiasaan kecil bisa mengubah keadaan jika dilakukan konsisten.",choices:[
+  {label:"Sepakati tabungan rumah dan sisihkan Rp100.000.",desc:"Tabungan bertambah disiplin.",next:"week",effects:{money:-100000,mood:5,flags:{saving:true}}},
+  {label:"Gunakan sebagian uang untuk ikut kursus keterampilan.",desc:"Biaya sekarang, peluang lebih besar nanti.",next:"course",effects:{money:-75000,energy:-5,flags:{course:true}}},
+  {label:"Tunda keputusan dan ajak keluarga makan sederhana.",desc:"Mood keluarga naik, tabungan belum bertambah.",next:"week",effects:{money:-45000,mood:10,hunger:20}}
+ ]},
+ overtime:{chapter:"Bab 1 · Rutinitas",title:"Lembur yang Panjang",time:"Malam · Gudang",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Hari-hari berikutnya dipenuhi suara mesin dan tumpukan barang. Lembur menambah uang, tetapi tubuh Arga mulai memberi tanda. Ia beberapa kali pulang ketika Nara sudah tertidur.\n\nSuatu malam, Maya mengirim foto Nara yang tertidur sambil memeluk gambar keluarga mereka. Pesannya singkat: 'Nara nunggu Ayah.' Arga menatap layar cukup lama.",
+ note:"Uang penting, tetapi waktu dan kesehatan juga bagian dari kesejahteraan.",choices:[
+  {label:"Batasi lembur dan jadwalkan waktu khusus bersama keluarga.",desc:"Mood dan energi pulih.",next:"week",effects:{energy:12,mood:10,flags:{familyTime:true}}},
+  {label:"Terus lembur untuk mengejar tabungan lebih cepat.",desc:"Uang bertambah, energi dan mood turun.",next:"week",effects:{money:200000,energy:-18,mood:-8}}
+ ]},
+ jobsearch:{chapter:"Bab 1 · Peluang",title:"Sebuah Lowongan",time:"Siang · Warung kopi",speaker:"Narasi",active:"arga",other:"bos",
+ text:"Di sela istirahat, Arga menemukan lowongan koordinator operasional di sebuah perusahaan distribusi. Gajinya lebih baik, tetapi syaratnya pengalaman memimpin tim dan kemampuan mengoperasikan spreadsheet.\n\nPak Dimas, mantan atasannya, kebetulan mengirim pesan. Ia bersedia menjadi referensi jika Arga memang serius melamar. Kesempatan itu terasa dekat, tetapi Arga tahu ia perlu mempersiapkan diri.",
+ note:"Kesempatan sering datang kepada orang yang bersedia belajar sebelum diminta.",choices:[
+  {label:"Hubungi Pak Dimas dan minta masukan untuk lamaran.",desc:"Membangun jaringan profesional.",next:"interview",effects:{mood:3,flags:{mentor:true}}},
+  {label:"Belajar spreadsheet setiap malam selama dua minggu.",desc:"Keterampilan meningkat, energi terpakai.",next:"interview",effects:{energy:-10,money:-25000,flags:{skill:true}}},
+  {label:"Kirim lamaran sekarang dengan kemampuan yang ada.",desc:"Cepat mencoba, persiapan terbatas.",next:"interview",effects:{energy:-2}}
+ ]},
+ course:{chapter:"Bab 1 · Belajar",title:"Investasi untuk Diri Sendiri",time:"Dua minggu kemudian",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Kursus singkat itu melelahkan setelah jam kerja, tetapi Arga mulai memahami pengelolaan stok, spreadsheet, dan cara memimpin tim. Maya membantu menjaga Nara saat kelas berlangsung.\n\nDi akhir kursus, instrukturnya menyarankan Arga mencoba posisi koordinator. Sertifikat kecil itu mungkin bukan tiket ajaib, tetapi menjadi bukti bahwa ia sedang bergerak.",
+ note:"Keterampilan baru membuka peluang yang sebelumnya terasa jauh.",choices:[
+  {label:"Perbarui CV dan mulai melamar posisi koordinator.",desc:"Peluang karier terbuka.",next:"interview",effects:{flags:{skill:true},mood:4}},
+  {label:"Gunakan keterampilan untuk mengambil pekerjaan administrasi sampingan.",desc:"Penghasilan tambahan.",next:"week",effects:{money:125000,energy:-8,flags:{sidework:true}}}
+ ]},
+ interview:{chapter:"Bab 2 · Kesempatan",title:"Pintu yang Terbuka",time:"Senin · Pagi",speaker:"Pak Dimas",active:"bos",other:"arga",
+ text:"Pak Dimas membaca CV Arga lalu mengangguk. 'Kamu pekerja keras. Tapi posisi ini bukan cuma soal datang paling pagi dan pulang paling malam. Kamu harus bisa mengambil keputusan, berkomunikasi, dan bertanggung jawab atas tim.'\n\nWawancara dijadwalkan besok. Malamnya, Arga berlatih menjawab pertanyaan sambil Maya menjadi pewawancara dadakan. Nara ikut-ikutan mengangkat tangan dan berkata, 'Ayah pasti bisa!'",
+ note:"Persiapan, kejujuran, dan sikap mau belajar akan diuji.",choices:[
+  {label:"Latihan wawancara bersama Maya sampai kamu percaya diri.",desc:"Mood naik, hubungan makin kuat.",next:"interviewday",effects:{mood:8,energy:-4,flags:{prepared:true}}},
+  {label:"Istirahat cukup agar pikiran segar saat wawancara.",desc:"Energi pulih.",next:"interviewday",effects:{energy:12,health:3}},
+  {label:"Menghafal jawaban dan berlatih sendiri semalaman.",desc:"Persiapan intensif, tetapi melelahkan.",next:"interviewday",effects:{energy:-14,flags:{overprepared:true}}}
+ ]},
+ interviewday:{chapter:"Bab 2 · Kesempatan",title:"Hari Penentuan",time:"Selasa · Siang",speaker:"Narasi",active:"arga",other:"bos",
+ text:"Ruang wawancara terasa dingin. Dua orang pewawancara menanyakan pengalaman Arga menghadapi keterlambatan pengiriman, konflik antarpekerja, dan kesalahan pencatatan stok.\n\nArga menarik napas. Ia tidak mengaku tahu segalanya. Ia menceritakan kesalahan yang pernah dibuat, bagaimana ia memperbaikinya, dan apa yang ia pelajari. Jawabannya sederhana, tetapi jujur.",
+ note:"Apa pun hasilnya, kamu sudah mengambil langkah yang berani.",choices:[
+  {label:"Tekankan bahwa kamu siap belajar dan memimpin dengan adil.",desc:"Tunjukkan karakter pemimpin.",next:"offer",effects:{mood:5,flags:{honest:true}}},
+  {label:"Fokus pada target, efisiensi, dan hasil kerja.",desc:"Tunjukkan orientasi kinerja.",next:"offer",effects:{flags:{target:true}}}
+ ]},
+ offer:{chapter:"Bab 2 · Hasil",title:"Kabar Baik",time:"Jumat · Sore",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Ponsel Arga bergetar saat ia sedang memperbaiki keran bocor. Sebuah email masuk: ia diterima sebagai koordinator operasional. Gaji pokoknya lebih tinggi, ada tunjangan, dan jadwal kerjanya lebih teratur—meski tanggung jawabnya juga bertambah.\n\nMaya membaca email itu dua kali sebelum memeluk Arga. Mereka tertawa kecil, lalu diam sejenak. Bukan karena semua masalah selesai, melainkan karena untuk pertama kalinya masa depan terasa sedikit lebih lapang.",
+ note:"Pekerjaan baru memberi ruang untuk merencanakan tujuan yang lebih besar.",choices:[
+  {label:"Rayakan sederhana di rumah dan mulai susun target tabungan.",desc:"Uang bertambah dan keluarga tetap jadi prioritas.",next:"newjob",effects:{money:1200000,mood:12,job:true,flags:{newjob:true}}},
+  {label:"Beli barang baru sebagai hadiah atas kerja keras.",desc:"Rayakan sekarang, tabungan berkurang.",next:"newjob",effects:{money:850000,mood:15,job:true,flags:{newjob:true}}}
+ ]},
+ newjob:{chapter:"Bab 3 · Bertumbuh",title:"Belajar Menjadi Pemimpin",time:"Enam bulan kemudian",speaker:"Narasi",active:"arga",other:"bos",
+ text:"Pekerjaan baru tidak selalu mudah. Ada tim yang lebih berpengalaman, target yang ketat, dan keputusan yang tak bisa menyenangkan semua orang. Arga belajar mendengarkan sebelum memberi perintah.\n\nSuatu hari, seorang anggota tim melakukan kesalahan besar. Arga bisa saja mempermalukannya di depan semua orang. Namun ia teringat janji di malam kelahiran Nara: menjadi lebih baik bukan berarti tak pernah salah, melainkan memilih cara yang lebih baik ketika punya kuasa.",
+ note:"Kepemimpinan yang sehat dimulai dari rasa hormat.",choices:[
+  {label:"Ajak anggota tim bicara empat mata dan cari solusi.",desc:"Reputasi pemimpin yang adil tumbuh.",next:"familygoal",effects:{mood:7,flags:{fairleader:true}}},
+  {label:"Tegur keras di depan tim agar kesalahan tak terulang.",desc:"Target mungkin tercapai, hubungan bisa retak.",next:"familygoal",effects:{mood:-10,flags:{harsh:true}}}
+ ]},
+ week:{chapter:"Bab 2 · Keseimbangan",title:"Hari-hari yang Bergerak",time:"Beberapa bulan kemudian",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Waktu berjalan dalam rutinitas: bekerja, mengurus rumah, menemani Nara, dan mencoba menyisihkan sedikit demi sedikit. Ada bulan ketika tabungan bertambah. Ada bulan ketika ban kendaraan bocor atau Nara demam dan rencana harus berubah.\n\nMaya mengingatkan bahwa hidup bukan perlombaan dengan keluarga lain. Yang penting, keputusan hari ini tidak menjauhkan mereka dari mimpi bersama.",
+ note:"Jaga energi dan kesehatan. Keluarga membutuhkanmu dalam keadaan baik.",choices:[
+  {label:"Ambil pekerjaan sampingan kecil yang tidak mengganggu waktu keluarga.",desc:"Penghasilan bertambah, energi sedikit berkurang.",next:"familygoal",effects:{money:250000,energy:-8,flags:{sidework:true}}},
+  {label:"Fokus pada pekerjaan utama dan kesehatan keluarga.",desc:"Energi dan mood pulih.",next:"familygoal",effects:{energy:15,mood:7,health:5}}
+ ]},
+ familygoal:{chapter:"Bab 3 · Masa Depan",title:"Mimpi yang Mulai Terlihat",time:"Nara berusia enam tahun",speaker:"Maya",active:"maya",other:"arga",
+ text:"Nara kini mulai masuk usia sekolah. Ia suka menggambar rumah dengan halaman luas, sepeda di teras, dan kamar kecil penuh buku. Di bagian atas kertas, ia menulis dengan huruf yang belum rapi: 'RUMAH KITA'.\n\nMaya menyimpan gambar itu di dekat kalender. 'Kita perlu pilih prioritas,' katanya. 'Rumah, kendaraan, atau sekolah Nara. Semuanya penting, tapi mungkin tidak bisa sekaligus.'",
+ note:"Pilihan berikut akan menentukan prioritas keluarga dan akhir perjalanan.",choices:[
+  {label:"Prioritaskan dana pendidikan dan sekolah Nara.",desc:"Masa depan anak didahulukan.",next:"school",effects:{money:-200000,mood:6,flags:{schoolFirst:true}}},
+  {label:"Prioritaskan uang muka rumah sendiri.",desc:"Mulai mengejar tempat tinggal tetap.",next:"house",effects:{money:-100000,mood:3,flags:{houseFirst:true}}},
+  {label:"Perbaiki kendaraan agar perjalanan keluarga lebih aman.",desc:"Kenyamanan dan mobilitas meningkat.",next:"vehicle",effects:{money:-100000,mood:5,flags:{vehicleFirst:true}}}
+ ]},
+ school:{chapter:"Bab 4 · Pendidikan",title:"Gerbang Sekolah",time:"Pagi · Pendaftaran",speaker:"Narasi",active:"arga",other:"bayi",
+ text:"Arga dan Maya mengunjungi sekolah yang direkomendasikan tetangga. Ruang kelasnya terang, gurunya ramah, dan ada perpustakaan kecil. Biayanya lebih tinggi dari sekolah terdekat, tetapi program belajarnya sesuai dengan kebutuhan Nara.\n\nNara menggenggam tangan Arga. 'Ayah, aku boleh belajar menggambar di sini?' Pertanyaan itu membuat semua brosur dan angka biaya terasa lebih nyata.",
+ note:"Pendidikan yang baik juga membutuhkan waktu, perhatian, dan dukungan orang tua.",choices:[
+  {label:"Daftarkan Nara dan sesuaikan gaya hidup untuk membayar biaya sekolah.",desc:"Biaya bertambah, tujuan pendidikan tercapai.",next:"finale",effects:{money:-350000,mood:10,school:true}},
+  {label:"Pilih sekolah yang lebih terjangkau dan sisihkan dana kegiatan belajar.",desc:"Tetap memberi pendidikan baik dengan anggaran seimbang.",next:"finale",effects:{money:-150000,mood:7,school:true}}
+ ]},
+ house:{chapter:"Bab 4 · Tempat Pulang",title:"Kunci Rumah Pertama",time:"Akhir pekan · Perumahan",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Mereka melihat rumah sederhana di pinggir kota. Bukan rumah besar, tetapi cukup untuk tiga orang dan punya ruang kecil yang bisa menjadi tempat Nara belajar. Arga menghitung uang muka, cicilan, biaya perawatan, serta jarak ke tempat kerja.\n\nMaya mengingatkan, 'Jangan sampai kita punya rumah tapi setiap bulan kehilangan ketenangan.' Mereka sepakat hanya melangkah jika cicilan masih masuk akal.",
+ note:"Rumah yang baik bukan hanya bangunan, tetapi tempat keluarga merasa aman.",choices:[
+  {label:"Ambil rumah sederhana dengan cicilan yang terukur.",desc:"Komitmen jangka panjang dimulai.",next:"finale",effects:{money:-500000,mood:9,home:true}},
+  {label:"Tunda pembelian dan tambah tabungan uang muka.",desc:"Lebih lambat, tetapi lebih aman.",next:"finale",effects:{money:100000,mood:5,flags:{patient:true}}}
+ ]},
+ vehicle:{chapter:"Bab 4 · Perjalanan",title:"Perjalanan yang Lebih Aman",time:"Sabtu · Bengkel kendaraan",speaker:"Maya",active:"maya",other:"arga",
+ text:"Kendaraan lama mereka sering mogok saat hujan. Setelah berdiskusi dengan mekanik dan membandingkan biaya, Arga sadar bahwa kendaraan yang lebih baru bukan sekadar simbol keberhasilan. Ini soal keselamatan dan keandalan saat mengantar Nara sekolah atau membawa keluarga berobat.\n\nMereka tidak ingin membeli sesuatu hanya demi terlihat berhasil. Mereka ingin sesuatu yang benar-benar berguna.",
+ note:"Jangan biarkan cicilan kendaraan mengorbankan kebutuhan pokok.",choices:[
+  {label:"Tukar tambah ke kendaraan keluarga yang lebih layak.",desc:"Mobilitas keluarga meningkat.",next:"finale",effects:{money:-350000,mood:9,vehicle:true}},
+  {label:"Rawat kendaraan lama dan tambah tabungan.",desc:"Keputusan hemat untuk sementara.",next:"finale",effects:{money:-75000,mood:4,flags:{maintained:true}}}
+ ]},
+ finale:{chapter:"Epilog",title:"Rumah untuk Kita",time:"Beberapa tahun kemudian",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Pada suatu malam, Arga kembali duduk di samping Maya. Di meja ada buku tabungan, gambar rumah buatan Nara, dan daftar rencana yang dulu terasa mustahil. Mereka belum memiliki hidup sempurna. Masih ada tagihan, hari melelahkan, dan keputusan yang harus dipikirkan matang-matang.\n\nNamun Arga bukan lagi pria yang menyimpan semua beban sendirian. Ia belajar meminta saran, mengatur uang, menjaga kesehatan, dan hadir untuk keluarganya. Maya pun tumbuh sebagai rekan seperjalanan, bukan sekadar orang yang menunggu di rumah.\n\nArga menatap Nara yang tertidur. Ia teringat malam ketika dua bayi lahir di dua rumah sakit berbeda, hanya berselang satu jam. Malam itu ia membuat janji. Hari ini, ia mengerti bahwa janji bukan satu kalimat besar—janji adalah pilihan kecil yang ditepati berulang kali.",
+ note:"Lihat ringkasan perjalananmu. Ini bukan akhir dari semua mimpi, melainkan awal bab berikutnya.",choices:[
+  {label:"Lihat perjalanan dan akhir keluargamu.",desc:"Tampilkan hasil dari pilihan-pilihanmu.",next:"ending",effects:{}}
+ ]},
+ ending:{chapter:"Akhir Bab Pertama",title:"Satu Janji, Banyak Langkah",time:"Masa depan",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Setiap keluarga punya definisi berhasil yang berbeda. Bagi Arga, keberhasilan bukan hanya angka di rekening atau alamat rumah yang lebih bagus. Keberhasilan adalah ketika keluarganya merasa aman, didengar, dan punya kesempatan untuk tumbuh.\n\nTerima kasih telah menjalani perjalanan ini. Kisah Arga, Maya, dan Nara masih bisa berlanjut—karena masa depan selalu dibentuk oleh pilihan berikutnya.",
+ note:"Tekan 'Mulai bab berikutnya' untuk mengulang perjalanan dengan kondisi dan pilihan berbeda.",choices:[
+  {label:"Mulai bab berikutnya dari awal.",desc:"Perjalanan baru, keputusan baru.",next:"restart",effects:{}}
+ ]}
+};
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function money(v){return "Rp "+Math.max(0,v).toLocaleString("id-ID")}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900)}
+function apply(e={}){
+ for(const k of ["money","energy","hunger","mood","health"]) if(e[k]!==undefined) state[k]+=e[k];
+ ["energy","hunger","mood","health"].forEach(k=>state[k]=clamp(state[k]));
+ if(e.job)state.job=true;if(e.home)state.home=true;if(e.vehicle)state.vehicle=true;if(e.school)state.school=true;
+ if(e.flags)Object.assign(state.flags,e.flags);
+}
+function renderStats(){
+ const items=[["Energi","energy","⚡"],["Kenyang","hunger","🍲"],["Mood","mood","☀️"],["Kesehatan","health","♥"]];
+ document.getElementById("stats").innerHTML=items.map(([n,k,ic])=>`<div class="stat"><div class="stat-top"><span>${ic} ${n}</span><b>${state[k]}%</b></div><div class="track"><div class="fill" style="width:${state[k]}%;background:${state[k]<30?'#b96767':state[k]<55?'#d39b45':'#2d756e'}"></div></div></div>`).join("");
+ document.getElementById("cash").textContent=money(state.money);
+ ["job","home","vehicle","school"].forEach(k=>{const el=document.getElementById("g"+k);el.classList.toggle("done",state[k]);el.querySelector(".dot").textContent=state[k]?"✓":({"job":"1","home":"2","vehicle":"3","school":"4"}[k])});
+ document.getElementById("dayline").textContent=`Hari ${state.day} · ${state.job?"Karier berkembang":"Awal perjalanan"}`;
+}
+function personMarkup(id,active){
+ const p=people[id]||people.arga;
+ return `<div class="person ${p.cls} ${active?'active':''}"><div class="portrait">${p.emoji}</div><div class="person-name">${p.name}</div></div>`;
+}
+function render(){
+ renderStats();
+ const s=scenes[state.scene];if(!s)return;
+ document.getElementById("chapter").textContent=s.chapter;
+ document.getElementById("title").textContent=s.title;
+ document.getElementById("time").textContent=s.time;
+ document.getElementById("speaker").textContent=s.speaker;
+ document.getElementById("narration").textContent=s.text;
+ document.getElementById("subnote").textContent=s.note||"";
+ document.getElementById("stage").innerHTML=personMarkup(s.active,true)+personMarkup(s.other,false);
+ document.getElementById("progress").textContent=s.chapter.toUpperCase();
+ const box=document.getElementById("choices");box.innerHTML="";
+ s.choices.forEach((c,i)=>{
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML=`<span class="num">PILIHAN ${i+1}</span><strong>${c.label}</strong><small>${c.desc||""}</small>`;
+  b.addEventListener("click",()=>choose(c));box.appendChild(b);
+ });
+}
+function choose(c){
+ if(c.next==="restart"){reset();return}
+ apply(c.effects||{});
+ if(c.next==="ending"){state.scene="ending";render();showEnding();return}
+ state.scene=c.next;state.day++;
+ // A light daily simulation: time passes, basic needs drift.
+ if(state.day>3){state.hunger=clamp(state.hunger-2);state.energy=clamp(state.energy-1)}
+ render();
+ if(state.energy<18||state.hunger<18)toast("Perhatikan kebutuhan diri. Keluarga membutuhkanmu tetap sehat.");
+}
+function showEnding(){
+ const wins=[];
+ if(state.job)wins.push("pekerjaan yang lebih baik");
+ if(state.home)wins.push("rumah sendiri");
+ if(state.vehicle)wins.push("kendaraan keluarga yang lebih layak");
+ if(state.school)wins.push("pendidikan Nara yang terencana");
+ const achieved=wins.length?wins.join(", "):"fondasi keluarga yang lebih kuat";
+ document.getElementById("endingTitle").textContent=wins.length>=3?"Banyak mimpi mulai terwujud":wins.length?"Langkah kecil yang berarti":"Perjalanan masih panjang";
+ document.getElementById("endingText").textContent=`Dalam perjalanan ini, keluarga Arga berhasil membangun ${achieved}. Tabungan yang tersisa: ${money(state.money)}. Energi ${state.energy}%, mood ${state.mood}%, kesehatan ${state.health}%. Apa pun hasilnya, keputusanmu menunjukkan bahwa keluarga dibangun lewat kerja sama, kesabaran, dan keberanian untuk berubah.`;
+ document.getElementById("overlay").classList.add("show");
+}
+document.getElementById("continueBtn").onclick=()=>document.getElementById("overlay").classList.remove("show");
+document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Mulai ulang cerita dari awal? Progress saat ini akan diganti."))reset()};
+function reset(){state={...initial,flags:{}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
+// Restore local save automatically when available.
+try{const saved=localStorage.getItem("rumahUntukKitaSave");if(saved){const parsed=JSON.parse(saved);if(parsed&&scenes[parsed.scene])state={...initial,...parsed,flags:parsed.flags||{}}}}catch(e){}
+render();
+</script>
+</body>
+</html>
