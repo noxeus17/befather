@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Fatherhood</title>
+<meta name="claude:search" content="Fatherhood adalah game simulasi kehidupan 2D tentang seorang ayah baru di Indonesia. Pemain memilih tindakan lewat bubble dialog selama 90 hari: mengurus bayi, istri, pekerjaan, dan keuangan dalam Rupiah. Mirip life sim dan visual novel berbasis keputusan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6edf0;--fg:#1d2b35;--card:#f7fafb;--mut:#5f7380;--line:#c3d0d8;--acc:#e8a634;--floor:#d3dcc6;--wall:#b4c4d2;--ink:#23323d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f161b;--fg:#e4edf1;--card:#18232b;--mut:#8ea3af;--line:#2b3b46;--floor:#33402f;--wall:#26394a;--ink:#e4edf1}}
+:root[data-theme=dark]{--bg:#0f161b;--fg:#e4edf1;--card:#18232b;--mut:#8ea3af;--line:#2b3b46;--floor:#33402f;--wall:#26394a;--ink:#e4edf1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 15px/1.45 Nunito,system-ui,sans-serif}
+[hidden]{display:none!important}
+#app{max-width:520px;margin:0 auto;padding:12px}
+h1{font-size:40px;margin:8px 0 2px;font-weight:800;letter-spacing:-1px}
+.m{color:var(--mut);margin:0 0 12px}
+button{font:inherit;cursor:pointer;color:var(--fg)}
+.job{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.job b{font-size:17px}.job:hover,.job:focus-visible{border-color:var(--acc);outline:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 8px;font-weight:800}
+#room{position:relative;width:100%;aspect-ratio:16/10;background:var(--floor);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.wall{position:absolute;left:0;right:0;top:0;height:30%;background:var(--wall);border-bottom:3px solid var(--ink)}
+.part{position:absolute;left:68%;top:0;width:3px;height:44%;background:var(--ink)}
+.o{position:absolute;transform:translate(-50%,-50%);font-size:clamp(22px,7vw,34px);cursor:pointer;text-align:center;line-height:1;background:none;border:0;padding:0;z-index:1}
+.o small{display:block;font:700 9px Nunito,sans-serif;color:var(--ink);opacity:.7}
+.c{position:absolute;transform:translate(-50%,-50%);font-size:clamp(24px,8vw,38px);transition:left .9s,top .9s,opacity .4s;pointer-events:none;z-index:3;line-height:1}
+#tb{position:absolute;transform:translate(-50%,-130%);background:var(--card);color:var(--fg);border:2px solid var(--ink);border-radius:10px;padding:2px 8px;font:800 11px Nunito,sans-serif;z-index:4;white-space:nowrap;opacity:0;transition:opacity .3s,left .9s,top .9s}
+#night{position:absolute;inset:0;background:#0a1030;opacity:0;transition:opacity .8s;pointer-events:none;z-index:5}
+#say,#ask{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+#say{border-radius:14px 14px 14px 3px}.d{color:var(--mut);font-size:13px;margin-top:3px}
+#ask{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:14px 14px 3px 14px;font-weight:700}
+#chs{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.ch{background:var(--card);border:2px solid var(--ink);border-radius:18px 18px 4px 18px;padding:9px 12px;text-align:left;font-weight:700}
+.ch:hover:not(:disabled),.ch:focus-visible{background:var(--acc);color:#1d2b35;outline:none}.ch:disabled{opacity:.5}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.r{font-size:12px;font-weight:700}.r i{display:block;height:7px;border-radius:4px;background:var(--line);margin-top:2px;overflow:hidden}.r i b{display:block;height:100%;transition:width .5s}
+.bar{display:flex;gap:8px;margin-top:10px}.bar button{flex:1;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.big{display:block;width:100%;padding:12px;border-radius:14px;border:2px solid var(--ink);background:var(--acc);color:#1d2b35;font-weight:800;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.c,#tb,#night,.r i b{transition:none}}
+</style></head><body><div id="app">
+<div id="start"><h1>Fatherhood</h1><p class="m">Bayimu baru lahir dan kalian tinggal di sebuah kos. Selama 90 hari, kamu memilih, kehidupan berjalan sendiri. Pilih jalur kerjamu:</p><div id="jobs"></div><button class="big" id="cont" hidden></button></div>
+<div id="game" hidden>
+<div class="top"><span id="day"></span><span id="tm"></span><span id="mo"></span></div>
+<div id="room"><div class="wall"></div><div class="part"></div><div id="tb"></div><div class="c" id="wi">👩</div><div class="c" id="ba">👶</div><div class="c" id="fa">👨</div><div id="night"></div></div>
+<div id="say"></div><div id="ask"></div><div id="chs"></div>
+<div id="stats"></div>
+<div class="bar"><button id="skip">Lewati hari</button><button id="rst">Mulai ulang</button></div>
+</div>
+<div id="end" hidden></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>Math.floor(a+Math.random()*(b-a+1)),cl=v=>Math.max(0,Math.min(100,v));
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const PH=['Pagi','Siang','Sore','Malam','Tengah malam'],TM=['06.00','12.00','17.30','20.00','02.00'];
+const JOBS={honorer:{n:'Honorer',i:'🏢',d:'Gaji Rp2,6 juta per bulan. Jam kantor, tekanan atasan, masa depan tidak pasti.',pay:2600000},guru:{n:'Guru',i:'📚',d:'Gaji Rp3 juta per bulan. Jam mengajar, administrasi, tugas tambahan.',pay:3000000},wfh:{n:'WFH',i:'💻',d:'Kerja dari kos, dekat keluarga tapi gampang terganggu. Gaji tergantung kinerja.',pay:3200000},ojol:{n:'Ojol',i:'🏍️',d:'Penghasilan harian, waktu bebas, tapi ada bensin, servis, dan risiko jalanan.',pay:0}};
+const L={e:'Energi',s:'Stres',m:'Mood',c:'Bersih',bh:'Bayi',bd:'Kedekatan',wh:'Istri',wr:'Hubungan',p:'Kinerja',mt:'Motor'};
+const P={kasur:[16,52],boks:[40,50],mandi:[86,22],dapur:[84,74],meja:[58,76],pintu:[6,86],sofa:[30,80]};
+const OB=[['kasur','🛏️','Kasur'],['boks','🧺','Boks bayi'],['mandi','🚿','Kamar mandi'],['dapur','🍳','Dapur'],['meja','🪑','Meja'],['pintu','🚪','Pintu'],['sofa','🛋️','Sofa']];
+const WS=['dapur','kasur','dapur','meja','kasur'];
+let S=null,busy=false,over=false,evOpen=false;
+
+function apply(f){const t=[];for(const k in f){if(k=='note')continue;if(k=='mo'){S.money+=f.mo;t.push(rp(f.mo))}else{const o=S[k];S[k]=cl(o+f[k]);if(S[k]!=o)t.push(L[k]+' '+(f[k]>0?'+':'')+(S[k]-o))}}return t.join(' · ')}
+function pos(el,sp,dx=0,dy=0){el.style.left=(P[sp][0]+dx)+'%';el.style.top=(P[sp][1]+dy)+'%'}
+
+function acts(){const j=S.job,p=S.ph,A=[];
+if(p==0)return[
+{t:'Gendong bayi dan bantu istri',sp:'boks',carry:1,say:'Kamu menggendong si kecil sambil menanyakan apa yang istri butuhkan.',fx:()=>({bd:4,bh:2,wh:3,wr:3,e:-8})},
+{t:'Mandi dan sarapan',sp:'mandi',say:'Air dingin menyegarkan kepalamu. Sarapan sederhana sudah menunggu.',fx:()=>({c:25,e:6,m:3,mo:-15000})},
+{t:'Cuci popok dan beres-beres',sp:'dapur',say:'Tumpukan cucian pelan-pelan berkurang. Istri tersenyum lelah.',fx:()=>({wh:4,wr:3,e:-8,c:-5})},
+{t:'Langsung berangkat kerja',sp:'pintu',say:'Kamu berangkat lebih awal, sarapan terlewat.',fx:()=>({p:2,s:2,c:-3,wr:-1})}];
+if(p==1){
+if(j=='ojol')return[
+{t:'Narik seharian',sp:'pintu',away:1,say:'Kamu keliling kota dari pesanan ke pesanan sampai petang.',fx:()=>{const o={mo:rnd(110,170)*1000-35000,e:-22,s:8,mt:-5,m:-2};if(Math.random()<.04+(S.mt<35?.08:0)){o.mo-=300000;o.s+=12;o.mt-=15;o.note='Motor tergelincir di jalan basah. Tidak parah, tapi biaya dan rasa takutnya menempel.'}return o}},
+{t:'Narik setengah hari',sp:'pintu',away:1,say:'Beberapa pesanan lancar, lalu kamu memilih pulang lebih cepat.',fx:()=>({mo:rnd(60,90)*1000-18000,e:-12,s:3,mt:-2})},
+{t:'Servis motor lalu pulang',sp:'pintu',away:1,say:'Montir mengganti oli dan mengencangkan rantai. Motor terasa lebih tenang.',fx:()=>({mo:-80000,mt:35,e:-4,s:-2})}];
+const W=j=='guru'?['Mengajar penuh dan siapkan materi','Mengajar secukupnya']:['Kerja fokus, selesaikan tugas','Kerja santai, jaga tenaga'];
+if(j=='wfh')return[
+{t:'Kerja fokus, pintu ditutup',sp:'meja',say:'Layar penuh jendela kerja. Dari balik pintu, bayi sempat menangis.',fx:()=>({p:7,s:6,e:-14,wr:-2,bd:-1})},
+{t:'Kerja sambil jaga bayi',sp:'meja',say:'Kamu mengetik dengan satu tangan dan menimang dengan tangan lain.',fx:()=>({p:2,s:4,e:-12,bd:3,wh:3})},
+{t:'Istirahat dan bantu keluarga',sp:'boks',say:'Target ditunda. Rumah terasa lebih ringan.',fx:()=>({p:-6,s:-4,e:-3,bd:4,wh:5,wr:3})}];
+return[
+{t:W[0],sp:'pintu',away:1,say:'Seharian kamu tenggelam dalam pekerjaan.',fx:()=>({p:6,s:8,e:-15,m:-2})},
+{t:W[1],sp:'pintu',away:1,say:'Hari berjalan datar. Tidak ada yang istimewa, tidak ada yang rusak.',fx:()=>({p:1,s:2,e:-8})},
+{t:'Izin pulang, urus keluarga',sp:'boks',say:'Kamu izin setengah hari. Atasan mengerutkan dahi.',fx:()=>({p:-8,s:-3,e:-4,bd:4,wh:4,wr:3})}]}
+if(p==2)return[
+{t:'Langsung gendong bayi',sp:'boks',carry:1,say:'Tangisnya mereda di dadamu. Istri menarik napas panjang.',fx:()=>({bd:5,bh:2,wh:3,e:-6,s:-2,c:-4})},
+{t:'Mandi dulu, baru ke bayi',sp:'mandi',say:'Bersih dan segar, tapi tangis bayi terdengar dari luar.',fx:()=>({c:25,e:4,s:-4,m:3,bh:-1,wr:-1})},
+{t:'Tanya kondisi istri',sp:'dapur',say:'Kamu duduk di sampingnya dan mendengarkan cerita harinya.',fx:()=>({wr:7,wh:3,m:3,e:-3})},
+{t:'Istirahat 20 menit',sp:'kasur',say:'Kamu memejamkan mata sebentar. Dua puluh menit terasa pendek.',fx:()=>({e:10,s:-6,wh:-2,wr:-2,bh:-1})},
+{t:'Ambil kerjaan sampingan',sp:'meja',say:'Laptop dibuka lagi. Uang tambahan, tenaga berkurang.',fx:()=>({mo:80000,e:-14,s:6,wr:-3,bd:-2})}];
+if(p==3)return[
+{t:'Makan malam bareng istri',sp:'meja',say:'Nasi hangat dan obrolan pelan di bawah lampu kos.',fx:()=>({wr:5,m:4,e:4,wh:2,mo:-30000})},
+{t:'Bersihkan rumah',sp:'dapur',say:'Lantai disapu, piring dicuci. Istri tak perlu menyentuh apa pun.',fx:()=>({bh:3,wh:4,e:-8})},
+{t:'Main dan bacakan cerita ke bayi',sp:'boks',carry:1,say:'Bayi menatapmu lekat-lekat seolah paham semuanya.',fx:()=>({bd:6,m:5,e:-5})},
+{t:'Ngobrol dari hati ke hati',sp:'kasur',say:'Kalian bicara soal takut, lelah, dan harapan.',fx:()=>({wr:8,s:-5,m:4,e:-3})},
+{t:'Me time sambil main HP',sp:'sofa',say:'Sejam hilang di layar. Kepala ringan, tapi rumah sepi.',fx:()=>({s:-10,m:5,e:2,wr:-3,wh:-2})}];
+if(!S.wake)return[{t:'Tidur',sp:'kasur',say:'Rumah senyap. Kamu tidur nyenyak sampai subuh.',fx:()=>({e:28,s:-6,m:3})}];
+return[
+{t:'Tenangkan bayi sendiri',sp:'boks',carry:1,say:'Kamu berjalan pelan di kamar sempit itu sampai tangisnya habis. Istri tertidur.',fx:()=>({e:8,bd:4,bh:1,wh:7,s:2})},
+{t:'Bangunkan istri',sp:'kasur',say:'Istri bangun dengan mata berat dan menyusui bayi.',fx:()=>({e:18,wh:-6,wr:-2,bd:1})},
+{t:'Pura-pura tidur',sp:'kasur',say:'Kamu menarik selimut. Tangisnya terdengar lama sekali.',fx:()=>{S.pend.push({d:S.day+2,id:'upset'});return{e:20,bd:-5,bh:-3,wr:-5,wh:-6}}}]}
+
+const E={
+sick:{w:()=>.05+(S.bh<50?.12:0)+(S.c<30?.03:0),q:'Dahi bayi terasa hangat dan ia rewel sejak tadi. Sepertinya demam.',o:[
+{t:'Bawa ke puskesmas',say:'Dokter memberi obat dan menenangkanmu: demam biasa.',fx:()=>({mo:-150000,bh:25,e:-8,bd:3})},
+{t:'Beli obat di warung',say:'Obat penurun panas diminum. Semoga cukup.',fx:()=>({mo:-40000,bh:8,s:4})},
+{t:'Tunggu saja semalam',say:'Kamu berjaga sambil mengompres. Cemas sampai pagi.',fx:()=>({bh:-12,s:8,e:-10,wr:-3})}]},
+moto:{w:()=>j('ojol')?.03+(S.mt<40?.15:0)+(S.mt<20?.2:0):0,q:'Motor mendadak mogok di pinggir jalan.',o:[
+{t:'Servis sekarang',say:'Montir bilang untung cepat dibawa.',fx:()=>({mo:-250000,mt:50,e:-5})},
+{t:'Dipaksa jalan dulu',say:'Motor meraung dan tersendat. Kamu terus berdoa.',fx:()=>({mt:-10,s:8,mo:-30000})}]},
+extra:{w:()=>j('ojol')?0:.07,q:'Atasan memberimu pekerjaan tambahan yang mendadak.',o:[
+{t:'Terima dan kerjakan',say:'Kamu lembur kecil. Atasan mencatatnya.',fx:()=>({p:8,s:8,e:-10,wr:-2})},
+{t:'Tolak dengan sopan',say:'Atasan diam sebentar, lalu mengangguk dingin.',fx:()=>({p:-4,s:-2})}]},
+wneed:{w:()=>.07+(S.wh<40?.1:0),q:'Istri tampak lemas dan memegangi punggungnya.',o:[
+{t:'Pijat dan ambilkan minum',say:'Ia memejamkan mata dan berbisik terima kasih.',fx:()=>({wh:10,wr:6,e:-6})},
+{t:'Antar periksa ke bidan',say:'Bidan bilang ia kurang istirahat dan perlu dibantu lebih banyak.',fx:()=>({mo:-100000,wh:18,wr:5,e:-6})},
+{t:'Bilang nanti ya',say:'Ia hanya mengangguk. Matanya tidak.',fx:()=>({wr:-8,wh:-3})}]},
+bill:{w:()=>.05,q:'Tagihan listrik dan atap kos yang bocor datang bersamaan.',o:[
+{t:'Bayar dan perbaiki',say:'Dompet menipis, tapi kasur kering.',fx:()=>({mo:-200000,s:3})},
+{t:'Tunda dulu',say:'Ember menampung tetes air semalaman.',fx:()=>({s:6,wr:-2,bh:-2})}]},
+invite:{w:()=>.05,q:'Ada undangan hajatan keluarga besar akhir pekan ini.',o:[
+{t:'Datang bawa bayi',say:'Semua bergantian menimang bayimu. Amplop terasa tipis.',fx:()=>({mo:-150000,m:8,e:-10,wr:3})},
+{t:'Tidak datang',say:'Kamu kirim pesan maaf. Terasa tidak enak.',fx:()=>({m:-3,s:2})}]},
+offer:{w:()=>.03,q:'Teman menawarkan kerja sampingan online dengan bayaran lumayan.',o:[
+{t:'Ambil',say:'Malam-malammu tersita, tapi dapur lebih tenang.',fx:()=>({mo:300000,s:10,e:-10,wr:-3})},
+{t:'Tolak',say:'Kamu memilih tidur cukup.',fx:()=>({s:-2,e:3})}]},
+mile:{w:()=>.06,q:'Bayimu tersenyum untuk pertama kalinya, tepat saat menatapmu.',o:[{t:'Abadikan di ingatan',say:'Lelah seminggu menguap.',fx:()=>({bd:5,m:10,s:-6})}]},
+exh:{q:'Kepalamu berat dan pandangan berputar. Tubuhmu meminta berhenti.',o:[
+{t:'Istirahat paksa',say:'Kamu berbaring dan membiarkan istri memegang kendali sebentar.',fx:()=>({e:25,wh:-4,p:-3})},
+{t:'Kopi pahit dan lanjut',say:'Jantung berdebar, mata terbuka, hati tidak tenang.',fx:()=>({e:12,s:10,m:-4})}]},
+outb:{q:'Tangis bayi, tagihan, dan deadline menumpuk. Suaramu meninggi pada istri.',o:[
+{t:'Minta maaf langsung',say:'Kamu menunduk dan minta maaf. Ia diam, lalu menggenggam tanganmu.',fx:()=>({wr:2,s:-10,m:-2})},
+{t:'Diam dan menjauh',say:'Pintu ditutup pelan. Jarak itu tidak ikut hilang.',fx:()=>({wr:-8,s:-5})}]},
+aq:{q:'Hari ketujuh. Keluarga bertanya soal aqiqah.',o:[
+{t:'Syukuran sederhana',say:'Doa, nasi kotak, dan senyum keluarga.',fx:()=>({mo:-400000,m:5,wr:3})},
+{t:'Doa bersama saja',say:'Hanya kalian bertiga dan seorang tetangga. Hangat dan murah.',fx:()=>({mo:-100000,m:2})},
+{t:'Tunda dulu',say:'Kamu bilang belum ada rezeki. Istri mengangguk, kecewa.',fx:()=>({m:-4,wr:-3,s:3})}]},
+upset:{q:'Istri akhirnya bicara: malam itu ia mendengar bayi menangis dan kamu tidak bangun.',o:[
+{t:'Minta maaf dan janji bantu',say:'Ia tidak langsung luluh, tapi menghargai kejujuranmu.',fx:()=>({wr:6,s:-3})},
+{t:'Bela diri karena capek',say:'Kalian berdua capek. Tidak ada yang menang.',fx:()=>({wr:-8,s:6})}]}};
+function j(x){return S.job==x}
+
+function pickEvent(){if(S.ph<1||S.ph>3)return null;const k=S.day*10+S.ph;if(S.chk===k)return null;S.chk=k;
+const pi=S.pend.findIndex(p=>p.d<=S.day);if(pi>=0)return E[S.pend.splice(pi,1)[0].id];
+if(S.day==7&&S.ph==3&&!S.aq){S.aq=1;return E.aq}
+if(S.e<20&&Math.random()<.5)return E.exh;if(S.s>85&&Math.random()<.5)return E.outb;
+const ks=Object.keys(E).filter(i=>E[i].w),ws=ks.map(i=>E[i].w()),sum=ws.reduce((a,b)=>a+b,0);
+if(Math.random()>=sum*.4)return null;let r=Math.random()*sum;for(let i=0;i<ks.length;i++){if((r-=ws[i])<=0)return E[ks[i]]}return null}
+
+function endDay(){const J=JOBS[S.job],n=[];S.money-=60000;n.push('makan dan popok -Rp60.000');
+if(S.day%30==0){S.money-=700000;n.push('kos -Rp700.000');if(J.pay){const pay=S.job=='wfh'?J.pay*(.6+S.p/250):J.pay;S.money+=pay;n.push('gaji +'+rp(pay))}}
+apply({c:-8,bh:-3,wh:-1,mt:S.job=='ojol'?-1:0,p:S.job=='ojol'?0:-1});S.note='Hari berganti ('+n.join(', ')+').'}
+function adv(){S.ph++;if(S.ph>4){endDay();S.ph=0;S.day++;S.fp='kasur';S.hid=false}
+if(S.ph==2&&S.hid){S.fp='pintu';S.hid=false}
+if(S.ph==4)S.wake=Math.random()<.55+(S.bh<50?.2:0)}
+function checkEnd(){if(S.day>90)return fin('tamat');if(S.money<-1500000)return fin('utang');if(S.wr<=0)return fin('pisah');if(S.bh<=0)return fin('sakit');if(S.job!='ojol'&&S.p<=0)return fin('pecat');return false}
+
+function setScene(){const fa=$('fa'),wi=$('wi'),ba=$('ba');$('night').style.opacity=[0,0,.15,.4,.6][S.ph];
+fa.textContent=S.c<35?'🧔':'👨';pos(fa,S.fp,-5,9);fa.style.opacity=S.hid?0:1;
+pos(wi,WS[S.ph],6,9);pos(ba,'boks',2,6);$('tb').style.opacity=0}
+function show(){$('day').textContent='Hari '+Math.min(S.day,90)+' / 90';$('tm').textContent=PH[S.ph]+', '+TM[S.ph];const m=$('mo');m.textContent=rp(S.money);m.style.color=S.money<0?'#d4574a':'';
+for(const k in L){const r=$('r_'+k);if(!r)continue;r.hidden=(k=='p'&&S.job=='ojol')||(k=='mt'&&S.job!='ojol');const v=k=='s'?100-S[k]:S[k];const b=r.querySelector('b');b.style.width=S[k]+'%';b.style.background='hsl('+v*1.2+' 55% 45%)'}}
+function say(t,d){$('say').innerHTML='<div>'+t+'</div>'+(d?'<div class="d">'+d+'</div>':'')}
+function ask(q,opts,fn){$('ask').textContent=q;const c=$('chs');c.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.className='ch';b.textContent=o.t;b.onclick=()=>fn(i);c.appendChild(b)})}
+function showAsk(){evOpen=false;const A=acts();let q=TM[S.ph]+'. '+['Pagi hari. Bayi mulai bergerak di boksnya.','Siang hari. Waktunya bekerja.','Sore hari. Kamu baru pulang.','Malam hari. Rumah mulai tenang.','Tengah malam.'][S.ph];
+if(S.ph==4)q+=S.wake?' Bayi menangis keras!':' Bayi tidur pulas.';
+if(S.bh<50)q+=' Bayi tampak rewel.';if(S.wh<40)q+=' Istri terlihat kelelahan.';if(S.e<30)q+=' Kamu hampir tidak punya tenaga.';if(S.s>70)q+=' Kepalamu penuh tekanan.';
+ask(q,A,onAct)}
+function enter(){if(over)return;save();const ev=pickEvent();if(!ev){showAsk();return}
+evOpen=true;ask('Kejadian: '+ev.q,ev.o,async i=>{if(busy)return;busy=true;const o=ev.o[i];$('chs').innerHTML='';const d=apply(o.fx());say(o.say,d);show();await sleep(500);busy=false;if(checkEnd())return;show();enter()})}
+async function onAct(i){if(busy||over)return;busy=true;const a=acts()[i];$('chs').innerHTML='';const fa=$('fa'),tb=$('tb');
+fa.style.opacity=1;pos(fa,a.sp,-5,9);tb.textContent=a.t;pos(tb,a.sp,-5,9);tb.style.opacity=1;if(a.carry)pos($('ba'),a.sp,-1,9);
+await sleep(1100);S.fp=a.sp;S.hid=!!a.away;if(S.hid)fa.style.opacity=0;tb.style.opacity=0;
+const f=a.fx(),d=apply(f);say(a.say+(f.note?' '+f.note:'')+(S.note?'':''),d);await sleep(700);
+adv();if(S.note){$('say').innerHTML+='<div class="d">'+S.note+'</div>';S.note=''}
+busy=false;if(checkEnd())return;setScene();show();enter()}
+function dflt(A){const p=S.ph;if(p==0)return 1;if(p==1)return S.e<30?1:0;if(p==2)return S.bh<45?0:(S.e<35?3:2);if(p==3)return S.wr<55?3:(S.bd<40?2:0);return 0}
+function auto(){if(busy||over)return;busy=true;const d=S.day;let n=0;
+while(!over&&S.day===d&&n++<14){const ev=pickEvent();if(ev){apply(ev.o[0].fx());if(checkEnd())return}
+const A=acts(),a=A[Math.min(dflt(A),A.length-1)];apply(a.fx());S.fp=a.sp;S.hid=!!a.away;adv();if(checkEnd())return}
+busy=false;say('Hari berlalu dalam rutinitas biasa.',S.note);S.note='';setScene();show();enter()}
+
+function save(){try{localStorage.setItem('fh1',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('fh1'))}catch(e){return null}}
+function begin(s){S=s;over=false;busy=false;$('start').hidden=true;$('end').hidden=true;$('game').hidden=false;setScene();show();say('Kamu menatap bayi di boks kecil itu. Hidup baru dimulai.','');enter()}
+function newGame(job){try{localStorage.removeItem('fh1')}catch(e){}begin({day:1,ph:0,job,money:3000000,e:70,s:30,m:65,c:70,bh:80,bd:30,wh:55,wr:65,p:60,mt:70,fp:'kasur',hid:false,wake:false,pend:[],chk:0,aq:0,note:''})}
+function fin(t){over=true;try{localStorage.removeItem('fh1')}catch(e){}
+const sc=Math.round((S.wr+S.bd+S.wh+S.bh+S.m+(100-S.s)+S.e)/7);
+const T={tamat:['Sembilan puluh hari terlewati',sc>=70?'Rumah kecil kalian hangat. Kamu tidak sempurna, tapi hadir.':sc>=45?'Tidak semuanya berjalan baik, tapi kalian bertahan bersama.':'Kamu bertahan sampai akhir, tetapi harganya mahal bagi tubuh dan keluarga.'],
+utang:['Utang menenggelamkanmu','Cicilan dan kebutuhan bayi melampaui penghasilan. Kamu harus pulang meminta bantuan keluarga.'],
+pisah:['Istri pulang ke rumah orangtuanya','Terlalu banyak malam sunyi. Ia butuh waktu, dan pintu kos terasa luas.'],
+sakit:['Bayi dirawat lama di rumah sakit','Kamu menyadari kesehatan si kecil tidak boleh ditunda.'],
+pecat:['Kamu kehilangan pekerjaan','Kinerja merosot terlalu jauh. Kini kamu harus mencari jalan baru.']}[t];
+$('game').hidden=true;const e=$('end');e.hidden=false;
+e.innerHTML='<h1>'+T[0]+'</h1><p class="m">Hari '+Math.min(S.day,90)+' dari 90</p><div id="say">'+T[1]+'</div><div id="say"><div>Skor keluarga: <b>'+sc+'</b> / 100</div><div class="d">Tabungan akhir '+rp(S.money)+'. Hubungan '+S.wr+', kedekatan '+S.bd+', bayi '+S.bh+', istri '+S.wh+', stres '+S.s+'.</div></div><button class="big" id="again">Main lagi</button>';
+$('again').onclick=()=>{e.hidden=true;$('start').hidden=false;menu()};return true}
+function menu(){const c=load();const b=$('cont');b.hidden=!c;if(c){b.textContent='Lanjutkan: Hari '+c.day+', '+JOBS[c.job].n;b.onclick=()=>begin(c)}}
+
+for(const k in JOBS){const J=JOBS[k],b=document.createElement('button');b.className='job';b.innerHTML='<b>'+J.i+' '+J.n+'</b><div class="m" style="margin:0">'+J.d+'</div>';b.onclick=()=>newGame(k);$('jobs').appendChild(b)}
+OB.forEach(([k,ic,nm])=>{const o=document.createElement('button');o.className='o';o.innerHTML=ic+'<small>'+nm+'</small>';pos(o,k);o.onclick=()=>{if(busy||over||evOpen||!S)return;const i=acts().findIndex(a=>a.sp===k);if(i>=0)onAct(i)};$('room').insertBefore(o,$('tb'))});
+for(const k in L){const r=document.createElement('div');r.className='r';r.id='r_'+k;r.innerHTML=L[k]+'<i><b></b></i>';$('stats').appendChild(r)}
+$('skip').onclick=auto;$('rst').onclick=()=>{if(busy)return;over=true;$('game').hidden=true;$('start').hidden=false;menu()};
+menu();
+</script></body></html>
