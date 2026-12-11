@@ -54,6 +54,11 @@ button{font:inherit}
 .person.wife .portrait{background:linear-gradient(145deg,#f4e2dc,#d9e8df)}
 .person.friend .portrait{background:linear-gradient(145deg,#e8e0f1,#f5dfce)}
 .person.child .portrait{background:linear-gradient(145deg,#f8e8b9,#f3d8d1)}
+.portrait img,.avatar-mini img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.avatar-mini{overflow:hidden}
+.stage.has-img{padding:0;min-height:0;background:#e9e3d8}
+.scene-img{width:100%;height:300px;object-fit:cover;object-position:center;display:block;animation:sceneFade .5s ease}
+@keyframes sceneFade{from{opacity:0}to{opacity:1}}
 .person-name{font:700 11px system-ui;color:#63727a;margin-top:7px}
 .person.active .person-name{color:var(--teal)}
 .dialogue{padding:17px 24px 5px;max-width:780px;width:100%;margin:0 auto}
@@ -64,6 +69,10 @@ button{font:inherit}
 .choice{border:1px solid #d9e1d9;background:#fff;border-radius:14px;padding:13px 14px;text-align:left;cursor:pointer;transition:.18s;min-height:62px;color:var(--ink)}
 .choice:hover{border-color:var(--teal);background:#f2f8f4;transform:translateY(-1px)}
 .choice:active{transform:scale(.99)}
+.choices.single{grid-template-columns:1fr}
+.next-btn{text-align:center;min-height:54px;background:var(--teal);border-color:var(--teal);color:#fff}
+.next-btn:hover{background:#246058;border-color:#246058}
+.next-btn strong{font-weight:700}
 .choice .num{display:none}
 .choice strong{font:15px/1.4 Arial,Helvetica,system-ui,sans-serif;font-weight:normal}
 .choice small{display:block;color:#7b898d;font:11px/1.4 system-ui;margin-top:5px}
@@ -85,6 +94,7 @@ button{font:inherit}
  .scene-top{padding:15px 16px 10px}.scene-title{font-size:21px}
  .stage{min-height:160px;padding:13px 10px 4px;gap:5px}
  .portrait{height:112px;font-size:61px}.person{width:34%}.person-name{font-size:10px}
+ .scene-img{height:210px}
  .dialogue{padding:13px 17px 4px}.narration{font-size:16px;line-height:1.55}
  .choices{padding:14px 14px 17px;grid-template-columns:1fr;gap:8px}
  .choice{min-height:0;padding:12px 13px}.footer{padding:0 16px 13px}
@@ -136,20 +146,32 @@ let playerName = "Arga";
 const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,day:1,job:false,home:false,vehicle:false,school:false,flags:{},scene:"prolog"};
 let state = {...initial,flags:{}};
 const people = {
- arga:{name:"Arga",emoji:"👨🏻",cls:""},
- maya:{name:"Maya",emoji:"👩🏻",cls:"wife"},
- rani:{name:"Rani",emoji:"🤰🏻",cls:"friend"},
- bayi:{name:"Bayi kecil",emoji:"👶🏻",cls:"child"},
- bos:{name:"Pak Dimas",emoji:"🧔🏻",cls:""},
- ibu:{name:"Ibu",emoji:"👵🏻",cls:""}
+ arga:{name:"Arga",emoji:"👨🏻",img:"arga.png",cls:""},
+ maya:{name:"Maya",emoji:"👩🏻",img:"",cls:"wife"},
+ rani:{name:"Rani",emoji:"🤰🏻",img:"",cls:"friend"},
+ bayi:{name:"Bayi kecil",emoji:"👶🏻",img:"",cls:"child"},
+ bos:{name:"Pak Dimas",emoji:"🧔🏻",img:"",cls:""},
+ ibu:{name:"Ibu",emoji:"👵🏻",img:"",cls:""}
 };
 const scenes = {
- prolog:{chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
- text:"Malam itu seharusnya menjadi malam yang sederhana. Arga dan Maya hanya berniat mengunjungi Rani, sahabat lama Maya, yang sedang menanti kelahiran anak pertamanya. Sebuah bingkisan kecil telah mereka siapkan—pakaian bayi, selimut lembut, dan doa-doa baik yang tak sempat diucapkan satu per satu.\n\nNamun hidup kadang mengubah arah tanpa meminta izin. Ketika Arga menyerahkan bingkisan kepada suami Rani, Maya tiba-tiba terdiam. Jemarinya mencengkeram lengan Arga. Rasa nyeri datang, mereda, lalu kembali lebih kuat. Kontraksi.\n\nKepanikan menyergap. Mereka berpamitan tergesa dan melaju menuju rumah sakit lain. Di sepanjang perjalanan, Arga menggenggam tangan Maya, berusaha terlihat tenang meski jantungnya berdegup tak karuan.",
- note:"Dua keluarga. Dua persalinan. Satu malam yang akan mengubah segalanya.",choices:[
-  {label:"Genggam tangan Maya dan yakinkan bahwa kamu ada di sisinya.",desc:"Utamakan ketenangan dan kebersamaan.",next:"birth",effects:{mood:5}},
-  {label:"Atur napas, fokus menyetir, dan hubungi rumah sakit.",desc:"Tetap tenang di tengah keadaan darurat.",next:"birth",effects:{energy:-3,health:2}}
- ]},
+ prolog:{image:"scene1.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Malam itu seharusnya menjadi malam yang sederhana. Arga dan Maya hanya berniat mengunjungi Rani, sahabat lama Maya, yang sedang menanti kelahiran anak pertamanya.",
+ next:"prolog2",choices:[]},
+ prolog2:{image:"scene2.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Sebuah bingkisan kecil telah mereka siapkan—pakaian bayi, selimut lembut, dan doa-doa baik yang tak sempat diucapkan satu per satu.",
+ next:"prolog3",choices:[]},
+ prolog3:{image:"scene3.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Namun hidup kadang mengubah arah tanpa meminta izin. Ketika Arga menyerahkan bingkisan kepada suami Rani, Maya tiba-tiba terdiam.",
+ next:"prolog4",choices:[]},
+ prolog4:{image:"scene4.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Jemarinya mencengkeram lengan Arga. Rasa nyeri datang, mereda, lalu kembali lebih kuat. Kontraksi.",
+ next:"prolog5",choices:[]},
+ prolog5:{image:"scene5.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Kepanikan menyergap. Mereka berpamitan tergesa dan melaju menuju rumah sakit lain.",
+ next:"prolog6",choices:[]},
+ prolog6:{image:"scene6.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Di sepanjang perjalanan, Arga menggenggam tangan Maya, berusaha terlihat tenang meski jantungnya berdegup tak karuan.",
+ note:"Dua keluarga. Dua persalinan. Satu malam yang akan mengubah segalanya.",next:"birth",choices:[]},
  birth:{chapter:"Prolog · Lanjutan",title:"Satu Jam yang Berarti",time:"Menjelang dini hari",speaker:"Narasi",active:"maya",other:"arga",
  text:"Rumah sakit menyambut mereka dengan cahaya putih dan langkah-langkah cepat. Arga menunggu di luar ruang persalinan. Waktu terasa berjalan begitu lambat. Ia memandangi ponselnya, lalu menatap pintu yang tak kunjung terbuka.\n\nSatu jam sebelumnya, di rumah sakit yang berbeda, Rani telah lebih dulu melahirkan. Kini, setelah malam panjang yang terasa seperti seumur hidup, tangis bayi mereka sendiri akhirnya terdengar.\n\nSeorang perawat keluar membawa kabar bahwa Maya dan bayi mereka selamat. Arga masuk dengan mata berkaca-kaca. Di pelukan Maya, ada kehidupan kecil yang membuat dunia terasa jauh lebih luas—dan tanggung jawabnya terasa jauh lebih nyata.",
  note:"Putramu lahir. Untuk sementara, namanya menjadi rahasia kecil yang akan kalian tentukan bersama.",choices:[
@@ -278,9 +300,27 @@ function renderStats(){
  ["job","home","vehicle","school"].forEach(k=>{const el=document.getElementById("g"+k);el.classList.toggle("done",state[k]);el.querySelector(".dot").textContent=state[k]?"✓":({"job":"1","home":"2","vehicle":"3","school":"4"}[k])});
  document.getElementById("dayline").textContent=`Hari ${state.day} · ${state.job?"Karier berkembang":"Awal perjalanan"}`;
 }
+function faceMarkup(p){
+ if(!p.img)return p.emoji;
+ // Jika file gambar tidak ditemukan, otomatis kembali ke emoji
+ return `<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))">`;
+}
 function personMarkup(id,active){
  const p=people[id]||people.arga;
- return `<div class="person ${p.cls} ${active?'active':''}"><div class="portrait">${p.emoji}</div><div class="person-name">${p.name}</div></div>`;
+ return `<div class="person ${p.cls} ${active?'active':''}"><div class="portrait">${faceMarkup(p)}</div><div class="person-name">${p.name}</div></div>`;
+}
+(function(){const a=document.querySelector(".avatar-mini");if(a)a.innerHTML=faceMarkup(people.arga);})();
+function renderStage(s){
+ const stage=document.getElementById("stage");
+ const people_html=personMarkup(s.active,true)+personMarkup(s.other,false);
+ if(!s.image){stage.classList.remove("has-img");stage.innerHTML=people_html;return}
+ stage.classList.add("has-img");
+ stage.innerHTML="";
+ const img=new Image();img.className="scene-img";img.alt=s.title;
+ // Jika file gambar belum ada, tampilkan karakter seperti biasa
+ img.onerror=()=>{stage.classList.remove("has-img");stage.innerHTML=people_html};
+ img.src=s.image;
+ stage.appendChild(img);
 }
 function render(){
  renderStats();
@@ -291,9 +331,19 @@ function render(){
  document.getElementById("speaker").textContent=s.speaker==="Arga"?playerName:s.speaker;
  document.getElementById("narration").textContent=s.text.replaceAll("Arga",playerName);
  document.getElementById("subnote").textContent=s.note||"";
- document.getElementById("stage").innerHTML=personMarkup(s.active,true)+personMarkup(s.other,false);
+ renderStage(s);
  document.getElementById("progress").textContent=s.chapter.toUpperCase();
  const box=document.getElementById("choices");box.innerHTML="";
+ if(!s.choices||!s.choices.length){
+  // Mode narasi: tanpa pilihan, hanya tombol Lanjut
+  box.classList.add("single");
+  const b=document.createElement("button");b.className="choice next-btn";
+  b.innerHTML="<strong>Lanjut ›</strong>";
+  b.addEventListener("click",()=>{state.scene=s.next;render();window.scrollTo({top:0,behavior:"smooth"})});
+  box.appendChild(b);
+  return;
+ }
+ box.classList.remove("single");
  const options=[...s.choices];
  const supplements=[
   {label:"Ajak keluarga berdiskusi sebelum menentukan langkah.",desc:"Hubungan dan kepercayaan menjadi prioritas.",effects:{mood:4},trait:"family"},
