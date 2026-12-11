@@ -12,12 +12,12 @@
   --teal:#2d756e;--teal2:#dceee8;--gold:#d39b45;--rose:#b96767;--shadow:0 12px 35px rgba(24,42,53,.12)
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#e8eee9,#f5eee2 55%,#e9e3d8);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+body{margin:0;background:linear-gradient(135deg,#e8eee9,#f5eee2 55%,#e9e3d8);color:var(--ink);font-family:Arial,Helvetica,system-ui,sans-serif;min-height:100vh}
 button{font:inherit}
 .app{max-width:1120px;margin:0 auto;padding:18px 18px 34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .brand{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#49616c}
-.brand span{display:block;font:italic 25px Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px}
+.brand span{display:block;font:600 25px Arial,Helvetica,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px}
 .top-actions{display:flex;gap:8px}
 .small-btn{border:1px solid #ccd5cf;background:#ffffffa8;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 12px system-ui;cursor:pointer}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
@@ -45,7 +45,7 @@ button{font:inherit}
 .story-card{overflow:hidden;min-height:680px;display:flex;flex-direction:column}
 .scene-top{padding:19px 24px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chapter{font:700 10px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
-.scene-title{font:italic 24px Georgia,serif;margin:5px 0 0}
+.scene-title{font:600 24px Arial,Helvetica,system-ui,sans-serif;margin:5px 0 0}
 .time-pill{font:11px system-ui;color:#64747b;background:#f0f1eb;padding:7px 10px;border-radius:99px;white-space:nowrap}
 .stage{padding:18px 24px 6px;display:flex;align-items:stretch;justify-content:center;gap:12px;min-height:206px;background:radial-gradient(ellipse at 50% 100%,#f2e6d6 0%,#fbf8f1 65%)}
 .person{width:34%;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s;opacity:.48;transform:scale(.88)}
@@ -58,14 +58,14 @@ button{font:inherit}
 .person.active .person-name{color:var(--teal)}
 .dialogue{padding:17px 24px 5px;max-width:780px;width:100%;margin:0 auto}
 .speaker{font:700 10px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
-.narration{font:17px/1.65 Georgia,serif;color:#283b45;white-space:pre-line}
-.subnote{font:italic 13px/1.5 Georgia,serif;color:#78858a;margin-top:9px}
+.narration{font:16px/1.65 Arial,Helvetica,system-ui,sans-serif;color:#283b45;white-space:pre-line}
+.subnote{font:italic 13px/1.5 Arial,Helvetica,system-ui,sans-serif;color:#78858a;margin-top:9px}
 .choices{padding:17px 24px 23px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .choice{border:1px solid #d9e1d9;background:#fff;border-radius:14px;padding:13px 14px;text-align:left;cursor:pointer;transition:.18s;min-height:62px;color:var(--ink)}
 .choice:hover{border-color:var(--teal);background:#f2f8f4;transform:translateY(-1px)}
 .choice:active{transform:scale(.99)}
-.choice .num{font:700 10px system-ui;color:var(--teal);display:block;margin-bottom:5px}
-.choice strong{font:15px/1.35 Georgia,serif;font-weight:normal}
+.choice .num{display:none}
+.choice strong{font:15px/1.4 Arial,Helvetica,system-ui,sans-serif;font-weight:normal}
 .choice small{display:block;color:#7b898d;font:11px/1.4 system-ui;margin-top:5px}
 .footer{padding:0 24px 17px;display:flex;justify-content:space-between;align-items:center;color:#9aa2a1;font:10px system-ui}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#1e3a42;color:white;padding:11px 16px;border-radius:99px;font:12px system-ui;transition:.25s;pointer-events:none;z-index:10}
@@ -73,8 +73,8 @@ button{font:inherit}
 .overlay{position:fixed;inset:0;background:#142630aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .overlay.show{display:flex}
 .modal{background:#fffdf8;border-radius:22px;max-width:500px;width:100%;padding:25px;box-shadow:0 25px 80px #0004}
-.modal h2{font:italic 28px Georgia;margin:0 0 10px}
-.modal p{font:15px/1.6 Georgia;color:#50616a}
+.modal h2{font:600 26px Arial,Helvetica,system-ui,sans-serif;margin:0 0 10px}
+.modal p{font:15px/1.6 Arial,Helvetica,system-ui,sans-serif;color:#50616a}
 .modal button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font:600 13px system-ui}
 @media(max-width:760px){
  .app{padding:10px 10px 22px}.top{margin-bottom:10px}.brand span{font-size:22px}
@@ -97,13 +97,14 @@ button{font:inherit}
   <header class="top">
     <div class="brand">Interactive family story <span>Rumah untuk Kita</span></div>
     <div class="top-actions">
+      <button class="small-btn" id="nameBtn">Nama pemain</button>
       <button class="small-btn" id="saveBtn">Simpan</button>
       <button class="small-btn" id="resetBtn">Mulai ulang</button>
     </div>
   </header>
   <main class="layout">
     <aside class="sidebar">
-      <div class="profile-head"><div class="avatar-mini">👨🏻</div><div><strong>Arga Pratama</strong><small>Suami · Ayah · 27 tahun</small></div></div>
+      <div class="profile-head"><div class="avatar-mini">👨🏻</div><div><strong id="playerNameLabel">Arga Pratama</strong><small>Suami · Ayah · 27 tahun</small></div></div>
       <div class="stats" id="stats"></div>
       <div class="money"><small>UANG DI TABUNGAN</small><strong id="cash">Rp 0</strong></div>
       <div class="goal">
@@ -131,6 +132,7 @@ button{font:inherit}
 <div class="toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="modal"><h2 id="endingTitle">Sebuah perjalanan</h2><p id="endingText"></p><button id="continueBtn">Lanjutkan</button></div></div>
 <script>
+let playerName = "Arga";
 const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,day:1,job:false,home:false,vehicle:false,school:false,flags:{},scene:"prolog"};
 let state = {...initial,flags:{}};
 const people = {
@@ -286,21 +288,40 @@ function render(){
  document.getElementById("chapter").textContent=s.chapter;
  document.getElementById("title").textContent=s.title;
  document.getElementById("time").textContent=s.time;
- document.getElementById("speaker").textContent=s.speaker;
- document.getElementById("narration").textContent=s.text;
+ document.getElementById("speaker").textContent=s.speaker==="Arga"?playerName:s.speaker;
+ document.getElementById("narration").textContent=s.text.replaceAll("Arga",playerName);
  document.getElementById("subnote").textContent=s.note||"";
  document.getElementById("stage").innerHTML=personMarkup(s.active,true)+personMarkup(s.other,false);
  document.getElementById("progress").textContent=s.chapter.toUpperCase();
  const box=document.getElementById("choices");box.innerHTML="";
- s.choices.forEach((c,i)=>{
+ const options=[...s.choices];
+ const supplements=[
+  {label:"Ajak keluarga berdiskusi sebelum menentukan langkah.",desc:"Hubungan dan kepercayaan menjadi prioritas.",effects:{mood:4},trait:"family"},
+  {label:"Pilih langkah yang paling aman untuk jangka panjang.",desc:"Utamakan kestabilan dan kesehatan.",effects:{health:3,energy:2},trait:"caution"},
+  {label:"Ambil inisiatif dan berani mencoba peluang baru.",desc:"Bergerak maju meski ada tantangan.",effects:{energy:-3,mood:2},trait:"ambition"}
+ ];
+ let si=0;
+ while(options.length<4){
+  const extra=supplements[si++];
+  options.push({label:extra.label,desc:extra.desc,next:s.choices[0].next,effects:{...extra.effects,traits:{[extra.trait]:1}}});
+ }
+ options.slice(0,4).forEach((c,i)=>{
   const b=document.createElement("button");b.className="choice";
-  b.innerHTML=`<span class="num">PILIHAN ${i+1}</span><strong>${c.label}</strong><small>${c.desc||""}</small>`;
+  b.innerHTML=`<strong>${c.label}</strong><small>${c.desc||""}</small>`;
   b.addEventListener("click",()=>choose(c));box.appendChild(b);
  });
 }
 function choose(c){
  if(c.next==="restart"){reset();return}
  apply(c.effects||{});
+ if(!state.traits)state.traits={family:0,ambition:0,discipline:0,empathy:0,caution:0};
+ const words=(c.label+" "+(c.desc||"")).toLowerCase();
+ if(words.match(/keluarga|maya|nara|bersama|hadir|dengarkan/))state.traits.family++;
+ if(words.match(/peluang|inisiatif|pekerjaan|karier|berani|target/))state.traits.ambition++;
+ if(words.match(/tabungan|anggaran|rencana|disiplin|terukur|belajar/))state.traits.discipline++;
+ if(words.match(/bicara|diskusi|adil|peduli|masukan|solusi/))state.traits.empathy++;
+ if(words.match(/aman|tunda|hati-hati|jangka panjang|kesehatan/))state.traits.caution++;
+ if(c.effects&&c.effects.traits)Object.entries(c.effects.traits).forEach(([k,v])=>state.traits[k]=(state.traits[k]||0)+v);
  if(c.next==="ending"){state.scene="ending";render();showEnding();return}
  state.scene=c.next;state.day++;
  // A light daily simulation: time passes, basic needs drift.
@@ -315,16 +336,28 @@ function showEnding(){
  if(state.vehicle)wins.push("kendaraan keluarga yang lebih layak");
  if(state.school)wins.push("pendidikan Nara yang terencana");
  const achieved=wins.length?wins.join(", "):"fondasi keluarga yang lebih kuat";
+ const traits=state.traits||{family:0,ambition:0,discipline:0,empathy:0,caution:0};
+ const ranked=Object.entries(traits).sort((a,b)=>b[1]-a[1]);
+ const personality={
+  family:"Kamu adalah sosok yang mengutamakan keluarga. Bagimu, keberhasilan tidak berarti banyak jika orang-orang tercinta merasa ditinggalkan. Kamu berusaha hadir, mendengar, dan membangun keputusan bersama.",
+  ambition:"Kamu adalah sosok yang berorientasi pada kemajuan. Kamu berani mengambil kesempatan dan berusaha meningkatkan keadaan keluarga. Tantanganmu adalah menjaga agar ambisi tetap seimbang dengan waktu dan kesehatan.",
+  discipline:"Kamu adalah sosok yang terencana dan disiplin. Kamu percaya masa depan dibangun melalui kebiasaan kecil, pengelolaan uang, dan keputusan yang konsisten.",
+  empathy:"Kamu adalah sosok yang peduli dan menghargai orang lain. Kamu cenderung memilih komunikasi, pengertian, dan kepemimpinan yang manusiawi.",
+  caution:"Kamu adalah sosok yang berhati-hati dan mempertimbangkan risiko. Kamu tidak mudah tergoda hasil instan dan lebih memilih langkah yang aman serta berkelanjutan."
+ };
+ const lead=ranked[0]&&ranked[0][1]>0?personality[ranked[0][0]]:"Kamu adalah sosok yang masih mencari keseimbangan. Sepanjang perjalanan, kamu belajar bahwa menjadi pasangan dan orang tua yang baik membutuhkan keberanian untuk mengevaluasi diri dan terus bertumbuh.";
  document.getElementById("endingTitle").textContent=wins.length>=3?"Banyak mimpi mulai terwujud":wins.length?"Langkah kecil yang berarti":"Perjalanan masih panjang";
- document.getElementById("endingText").textContent=`Dalam perjalanan ini, keluarga Arga berhasil membangun ${achieved}. Tabungan yang tersisa: ${money(state.money)}. Energi ${state.energy}%, mood ${state.mood}%, kesehatan ${state.health}%. Apa pun hasilnya, keputusanmu menunjukkan bahwa keluarga dibangun lewat kerja sama, kesabaran, dan keberanian untuk berubah.`;
+ document.getElementById("endingText").textContent=`Dalam perjalanan ini, keluarga ${playerName} berhasil membangun ${achieved}. Tabungan yang tersisa: ${money(state.money)}.\n\nGambaran dirimu dari keputusan-keputusan yang kamu ambil:\n${lead}\n\nIni bukan label yang mutlak. Kamu dibentuk oleh banyak pilihan, dan kamu masih bisa berubah. Yang paling penting adalah bagaimana kamu memperlakukan keluarga saat mengejar masa depan bersama.`;
  document.getElementById("overlay").classList.add("show");
 }
 document.getElementById("continueBtn").onclick=()=>document.getElementById("overlay").classList.remove("show");
-document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
+document.getElementById("nameBtn").onclick=()=>{const entered=prompt("Siapa nama karakter utama? (Maksimal 24 karakter)",playerName);if(entered!==null){const clean=entered.trim().slice(0,24);if(clean){playerName=clean;document.getElementById("playerNameLabel").textContent=playerName+" Pratama";people.arga.name=playerName;render();try{localStorage.setItem("rumahUntukKitaName",playerName)}catch(e){}toast("Nama pemain diperbarui.")}}};
+document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));localStorage.setItem("rumahUntukKitaName",playerName);toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Mulai ulang cerita dari awal? Progress saat ini akan diganti."))reset()};
-function reset(){state={...initial,flags:{}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
+function reset(){state={...initial,flags:{},traits:{family:0,ambition:0,discipline:0,empathy:0,caution:0}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
 // Restore local save automatically when available.
-try{const saved=localStorage.getItem("rumahUntukKitaSave");if(saved){const parsed=JSON.parse(saved);if(parsed&&scenes[parsed.scene])state={...initial,...parsed,flags:parsed.flags||{}}}}catch(e){}
+try{const savedName=localStorage.getItem("rumahUntukKitaName");if(savedName){playerName=savedName;people.arga.name=playerName}const saved=localStorage.getItem("rumahUntukKitaSave");if(saved){const parsed=JSON.parse(saved);if(parsed&&scenes[parsed.scene])state={...initial,...parsed,flags:parsed.flags||{},traits:parsed.traits||{family:0,ambition:0,discipline:0,empathy:0,caution:0}}}}catch(e){}
+document.getElementById("playerNameLabel").textContent=playerName+" Pratama";
 render();
 </script>
 </body>
