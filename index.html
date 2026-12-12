@@ -48,7 +48,6 @@ button{font:inherit}
 .scene-top{padding:19px 24px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chapter{font:700 10px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
 .scene-title{font:600 24px Arial,Helvetica,system-ui,sans-serif;margin:5px 0 0}
-.time-pill{font:11px system-ui;color:#a0a8aa;background:#2a2a2a;padding:7px 10px;border-radius:99px;white-space:nowrap}
 .stage{padding:18px 24px 6px;display:flex;align-items:stretch;justify-content:center;gap:12px;min-height:206px;background:radial-gradient(ellipse at 50% 100%,#2d2924 0%,#202020 65%)}
 .person{width:34%;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s;opacity:.48;transform:scale(.88)}
 .person.active{opacity:1;transform:scale(1)}
@@ -113,7 +112,7 @@ button{font:inherit}
  .goal{display:none}
  .dayline{grid-column:1;grid-row:2;margin:0;font-size:9px;line-height:1.3;align-self:center;padding-left:2px}
  .story-card{min-height:calc(100dvh - 150px);border-radius:16px}
- .scene-top{padding:12px 15px 9px}.scene-title{font-size:19px}.chapter{font-size:9px}.time-pill{font-size:10px;padding:5px 9px}
+ .scene-top{padding:12px 15px 9px}.scene-title{font-size:19px}.chapter{font-size:9px}
  .stage{min-height:150px;padding:12px 10px 4px;gap:5px}
  .portrait{height:104px;font-size:58px}.person{width:34%}.person-name{font-size:10px}
  .scene-img{height:200px}
@@ -149,7 +148,7 @@ button{font:inherit}
       <div class="dayline" id="dayline">Hari 1 · Awal perjalanan</div>
     </aside>
     <section class="story-card">
-      <div class="scene-top"><div><div class="chapter" id="chapter">Prolog</div><h1 class="scene-title" id="title">Dua Tangis, Satu Janji</h1></div><div class="time-pill" id="time">Malam hari</div></div>
+      <div class="scene-top"><div><div class="chapter" id="chapter">Prolog</div><h1 class="scene-title" id="title">Dua Tangis, Satu Janji</h1></div></div>
       <div class="stage" id="stage"></div>
       <div class="dialogue">
         <div class="speaker" id="speaker">Narasi</div>
@@ -169,11 +168,11 @@ const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,day:1,job:fa
 let state = {...initial,flags:{}};
 const people = {
  arga:{name:"Arga",emoji:"👨🏻",img:"arga.png",cls:""},
- maya:{name:"Maya",emoji:"👩🏻",img:"",cls:"wife"},
- rani:{name:"Rani",emoji:"🤰🏻",img:"",cls:"friend"},
- bayi:{name:"Bayi kecil",emoji:"👶🏻",img:"",cls:"child"},
- bos:{name:"Pak Dimas",emoji:"🧔🏻",img:"",cls:""},
- ibu:{name:"Ibu",emoji:"👵🏻",img:"",cls:""}
+ maya:{name:"Maya",emoji:"👩🏻",img:"maya.png",cls:"wife"},
+ rani:{name:"Rani",emoji:"🤰🏻",img:"rani.png",cls:"friend"},
+ bayi:{name:"Bayi kecil",emoji:"👶🏻",img:"bayi.png",cls:"child"},
+ bos:{name:"Pak Dimas",emoji:"🧔🏻",img:"bos.png",cls:""},
+ ibu:{name:"Ibu",emoji:"👵🏻",img:"ibu.png",cls:""}
 };
 const scenes = {
  prolog:{image:"scene1.jpg",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
@@ -344,18 +343,38 @@ function renderStage(s){
  img.src=s.image;
  stage.appendChild(img);
 }
+let pageIdx=0,pageScene=null;
+// Teks scene dipecah jadi beberapa halaman: pakai penanda [next], atau tiap paragraf (baris kosong).
+function pagesOf(s){
+ const parts=s.text.includes("[next]")?s.text.split("[next]"):s.text.split(/\n\s*\n/);
+ const pages=parts.map(x=>x.trim()).filter(Boolean);
+ return pages.length?pages:[s.text];
+}
 function render(){
  renderStats();
  const s=scenes[state.scene];if(!s)return;
+ if(pageScene!==state.scene){pageScene=state.scene;pageIdx=0}
+ const pages=pagesOf(s);
+ if(pageIdx>pages.length-1)pageIdx=pages.length-1;
+ const lastPage=pageIdx>=pages.length-1;
  document.getElementById("chapter").textContent=s.chapter;
  document.getElementById("title").textContent=s.title;
- document.getElementById("time").textContent=s.time;
- document.getElementById("speaker").textContent=s.speaker==="Arga"?playerName:s.speaker;
- document.getElementById("narration").textContent=s.text.replaceAll("Arga",playerName);
- document.getElementById("subnote").textContent=s.note||"";
+ const who=s.speaker==="Arga"?playerName:s.speaker;
+ document.getElementById("speaker").textContent=(s.speaker==="Narasi"||!s.speaker)?s.time:(who+" · "+s.time);
+ document.getElementById("narration").textContent=pages[pageIdx].replaceAll("Arga",playerName);
+ document.getElementById("subnote").textContent=lastPage?(s.note||""):"";
  renderStage(s);
  document.getElementById("progress").textContent=s.chapter.toUpperCase();
  const box=document.getElementById("choices");box.innerHTML="";
+ if(!lastPage){
+  // Masih ada halaman narasi berikutnya di scene ini
+  box.classList.add("single");
+  const b=document.createElement("button");b.className="choice next-btn";
+  b.innerHTML="<strong>Lanjut ›</strong>";
+  b.addEventListener("click",()=>{pageIdx++;render()});
+  box.appendChild(b);
+  return;
+ }
  if(!s.choices||!s.choices.length){
   // Mode narasi: tanpa pilihan, hanya tombol Lanjut
   box.classList.add("single");
@@ -426,7 +445,7 @@ document.getElementById("continueBtn").onclick=()=>document.getElementById("over
 document.getElementById("nameBtn").onclick=()=>{const entered=prompt("Siapa nama karakter utama? (Maksimal 24 karakter)",playerName);if(entered!==null){const clean=entered.trim().slice(0,24);if(clean){playerName=clean;document.getElementById("playerNameLabel").textContent=playerName;people.arga.name=playerName;render();try{localStorage.setItem("rumahUntukKitaName",playerName)}catch(e){}toast("Nama pemain diperbarui.")}}};
 document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));localStorage.setItem("rumahUntukKitaName",playerName);toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Mulai ulang cerita dari awal? Progress saat ini akan diganti."))reset()};
-function reset(){state={...initial,flags:{},traits:{family:0,ambition:0,discipline:0,empathy:0,caution:0}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
+function reset(){pageScene=null;state={...initial,flags:{},traits:{family:0,ambition:0,discipline:0,empathy:0,caution:0}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
 // Restore local save automatically when available.
 try{const savedName=localStorage.getItem("rumahUntukKitaName");if(savedName){playerName=savedName;people.arga.name=playerName}const saved=localStorage.getItem("rumahUntukKitaSave");if(saved){const parsed=JSON.parse(saved);if(parsed&&scenes[parsed.scene])state={...initial,...parsed,flags:parsed.flags||{},traits:parsed.traits||{family:0,ambition:0,discipline:0,empathy:0,caution:0}}}}catch(e){}
 document.getElementById("playerNameLabel").textContent=playerName;
