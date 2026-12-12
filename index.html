@@ -77,12 +77,14 @@ button{font:inherit;cursor:pointer}
 .opt small{display:block;margin-top:3px;color:#a7b2b3;font:11px/1.35 system-ui}
 .dbox{position:relative;margin-top:12px;padding:18px 14px 12px;background:rgba(16,16,16,.84);border:1px solid rgba(255,255,255,.13);border-radius:4px}
 .speaker{position:absolute;left:-1px;top:-13px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 24px 6px 12px;background:rgba(0,0,0,.92);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);font:700 10px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.narration .rest{visibility:hidden}
 .narration{font:15px/1.6 Arial,Helvetica,system-ui,sans-serif;color:#f1f1f1;white-space:pre-line;max-height:34vh;overflow-y:auto}
 .subnote{font:italic 12.5px/1.5 Arial,Helvetica,system-ui,sans-serif;color:#a9b3b5;margin-top:8px}
 .subnote:empty{display:none}
 .next{display:block;margin:10px 0 0 auto;border:0;color:#fff;background:#2d8479;font:700 12px system-ui;letter-spacing:.06em;padding:9px 26px 9px 20px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
 .next:hover{background:#37998c}
 .vn.is-options .next{display:none}
+.vn.is-options .dbox{display:none}
 
 /* ===== Panel status (dibuka dari lencana) & popup ===== */
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#2f2f2f;border:1px solid #444;color:white;padding:11px 16px;border-radius:99px;font:12px system-ui;transition:.25s;pointer-events:none;z-index:30}
@@ -187,133 +189,120 @@ const people = {
 };
 const scenes = {
  prolog:{image:"scene1",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
- text:"Malam itu seharusnya menjadi malam yang sederhana. Arga dan Maya hanya berniat mengunjungi Rani, sahabat lama Maya, yang sedang menanti kelahiran anak pertamanya.",
+ text:"Malam itu Arga dan Maya mengunjungi Rani, sahabat Maya yang sedang menanti kelahiran anak pertamanya.",
  next:"prolog2",choices:[]},
  prolog2:{image:"scene2",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
- text:"Sebuah bingkisan kecil telah mereka siapkan—pakaian bayi, selimut lembut, dan doa-doa baik yang tak sempat diucapkan satu per satu.",
+ text:"Mereka membawa bingkisan kecil: baju bayi dan selimut lembut.",
  next:"prolog3",choices:[]},
  prolog3:{image:"scene3",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"maya",other:"arga",
- text:"Namun hidup kadang mengubah arah tanpa meminta izin. Ketika Arga menyerahkan bingkisan kepada suami Rani, Maya tiba-tiba terdiam.",
+ text:"Saat bingkisan diserahkan, Maya tiba-tiba terdiam.",
  next:"prolog4",choices:[]},
  prolog4:{image:"scene4",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"maya",other:"arga",
- text:"Jemarinya mencengkeram lengan Arga. Rasa nyeri datang, mereda, lalu kembali lebih kuat. Kontraksi.",
+ text:"Ia mencengkeram lengan Arga. Nyeri datang, mereda, lalu kembali lebih kuat. Kontraksi.",
  next:"prolog5",choices:[]},
  prolog5:{image:"scene5",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
- text:"Kepanikan menyergap. Mereka berpamitan tergesa dan melaju menuju rumah sakit lain.",
+ text:"Mereka panik dan bergegas menuju rumah sakit.",
  next:"prolog6",choices:[]},
  prolog6:{image:"scene6",chapter:"Prolog",title:"Dua Tangis, Satu Janji",time:"Malam yang sama",speaker:"Narasi",active:"arga",other:"maya",
- text:"Di sepanjang perjalanan, Arga menggenggam tangan Maya, berusaha terlihat tenang meski jantungnya berdegup tak karuan.",
- note:"Dua keluarga. Dua persalinan. Satu malam yang akan mengubah segalanya.",next:"birth",choices:[]},
+ text:"Arga menggenggam tangan Maya, berusaha tampak tenang meski jantungnya berdegup kencang.",
+ note:"Dua keluarga. Dua persalinan. Satu malam yang mengubah segalanya.",next:"birth",choices:[]},
  birth:{image:"birth",chapter:"Prolog · Lanjutan",title:"Satu Jam yang Berarti",time:"Menjelang dini hari",speaker:"Narasi",active:"maya",other:"arga",
- text:"Rumah sakit menyambut mereka dengan cahaya putih dan langkah-langkah cepat. Arga menunggu di luar ruang persalinan. Waktu terasa berjalan begitu lambat. Ia memandangi ponselnya, lalu menatap pintu yang tak kunjung terbuka.\n\nSatu jam sebelumnya, di rumah sakit yang berbeda, Rani telah lebih dulu melahirkan. Kini, setelah malam panjang yang terasa seperti seumur hidup, tangis bayi mereka sendiri akhirnya terdengar.\n\nSeorang perawat keluar membawa kabar bahwa Maya dan bayi mereka selamat. Arga masuk dengan mata berkaca-kaca. Di pelukan Maya, ada kehidupan kecil yang membuat dunia terasa jauh lebih luas—dan tanggung jawabnya terasa jauh lebih nyata.",
- note:"Putramu lahir. Untuk sementara, namanya menjadi rahasia kecil yang akan kalian tentukan bersama.",choices:[
-  {label:"Peluk Maya dan ucapkan terima kasih karena telah berjuang.",desc:"Maya merasa didukung.",next:"promise",effects:{mood:8}},
-  {label:"Dekati bayi, lalu berjanji akan menjaga masa depannya.",desc:"Tekad baru tumbuh dalam dirimu.",next:"promise",effects:{mood:4,flags:{promise:true}}}
+ text:"Arga menunggu di depan ruang persalinan, menatap pintu yang tak kunjung terbuka. [next] Perawat keluar. 'Ibu dan bayinya selamat.' [next] Arga masuk dengan mata berkaca-kaca. Tanggung jawabnya terasa nyata.",
+ note:"Putramu lahir. Namanya akan kalian pilih bersama.",choices:[
+  {label:"Peluk Maya dan ucapkan terima kasih.",desc:"Maya merasa didukung.",next:"promise",effects:{mood:8}},
+  {label:"Berjanji akan menjaga masa depan bayimu.",desc:"Tekad baru tumbuh dalam dirimu.",next:"promise",effects:{mood:4,flags:{promise:true}}}
  ]},
  promise:{image:"promise",chapter:"Prolog · Janji",title:"Janji Seorang Ayah",time:"Pagi pertama",speaker:"Arga",active:"arga",other:"maya",
- text:"Arga menatap wajah mungil di dalam selimut. Ia teringat rumah kontrakan yang sempit, pekerjaannya yang belum menentu, dan uang yang sering habis sebelum akhir bulan. Selama ini ia selalu berkata, 'Nanti kalau ada rezeki lebih.'\n\nPagi itu, kalimat tersebut tak lagi cukup. Ia tak bisa menjanjikan hidup tanpa kesulitan. Namun ia bisa menjanjikan sesuatu yang lebih penting: ia akan belajar, bekerja lebih keras dengan cara yang benar, dan menjadi pemimpin keluarga yang mau mendengar serta berubah menjadi lebih baik.\n\nMaya tersenyum lelah. Di luar jendela, matahari mulai naik. Perjalanan mereka baru saja dimulai.",
- note:"Beberapa tahun kemudian, janji itu akan diuji oleh pilihan-pilihan kecil setiap hari.",choices:[
-  {label:"Mulai dengan membuat rencana keuangan bersama Maya.",desc:"Keterbukaan menjadi fondasi keluarga.",next:"home",effects:{mood:6,money:-20000,flags:{plan:true}}},
-  {label:"Berjanji akan mencari pekerjaan lebih baik secepatnya.",desc:"Ambisi tumbuh, tetapi jangan lupakan keluarga.",next:"home",effects:{energy:-2,flags:{ambitious:true}}}
+ text:"Arga menatap wajah mungil itu. Ia teringat kontrakan sempit dan uang yang cepat habis. [next] Dulu ia selalu bilang, 'Nanti kalau ada rezeki.' Pagi ini, itu tak cukup lagi. [next] Ia berjanji: terus belajar, bekerja dengan benar, dan mau mendengar.",
+ note:"Janji ini akan diuji setiap hari.",choices:[
+  {label:"Buat rencana keuangan bersama Maya.",desc:"Keterbukaan menjadi fondasi keluarga.",next:"home",effects:{mood:6,money:-20000,flags:{plan:true}}},
+  {label:"Berjanji cari kerja yang lebih baik.",desc:"Ambisi tumbuh, tetapi jangan lupakan keluarga.",next:"home",effects:{energy:-2,flags:{ambitious:true}}}
  ]},
  home:{image:"home",chapter:"Bab 1 · Tahun-tahun Awal",title:"Rumah Kecil, Mimpi Besar",time:"Tiga tahun kemudian · Pagi",speaker:"Narasi",active:"arga",other:"maya",
- text:"Tiga tahun berlalu. Putra kecil kalian, Nara, kini berlari ke sana kemari di rumah kontrakan dua petak. Dindingnya mulai kusam, atapnya bocor saat hujan deras, tetapi tawa Nara membuat tempat itu terasa hangat.\n\nArga bekerja sebagai staf gudang dengan penghasilan pas-pasan. Maya sesekali menerima pesanan kue dari tetangga. Setiap akhir bulan, mereka menghitung uang dengan hati-hati. Ada biaya kontrakan, makan, listrik, dan kebutuhan Nara.\n\nPagi ini, Maya meletakkan secangkir teh di meja. Ia membawa kabar bahwa biaya masuk kelompok bermain Nara akan naik semester depan. Arga tahu mereka harus mulai membuat keputusan yang lebih terarah.",
- note:"Tujuan jangka panjang: penghasilan stabil, rumah sendiri, kendaraan yang layak, dan sekolah bagus untuk Nara.",choices:[
-  {label:"Bicarakan anggaran bulanan secara terbuka dengan Maya.",desc:"Mood +5 · Membuka pilihan perencanaan.",next:"budget",effects:{mood:5,flags:{openTalk:true}}},
-  {label:"Ambil lembur sebanyak mungkin mulai minggu ini.",desc:"Peluang uang lebih besar, energi berkurang.",next:"overtime",effects:{money:150000,energy:-15,hunger:-8}},
-  {label:"Cari informasi lowongan kerja yang lebih baik.",desc:"Membuka jalan karier baru.",next:"jobsearch",effects:{energy:-5,flags:{looking:true}}}
+ text:"Tiga tahun berlalu. Nara berlarian di kontrakan kecil mereka. Atapnya bocor, tapi tawanya menghangatkan rumah. [next] Arga kerja di gudang. Maya menjual kue pesanan tetangga. Uang selalu pas-pasan. [next] Pagi ini, biaya kelompok bermain Nara naik.",
+ note:"Mimpi kalian: kerja stabil, rumah, kendaraan, sekolah Nara.",choices:[
+  {label:"Bicara soal anggaran dengan Maya.",desc:"Mood +5 · Membuka pilihan perencanaan.",next:"budget",effects:{mood:5,flags:{openTalk:true}}},
+  {label:"Ambil lembur sebanyak mungkin.",desc:"Peluang uang lebih besar, energi berkurang.",next:"overtime",effects:{money:150000,energy:-15,hunger:-8}},
+  {label:"Cari lowongan kerja yang lebih baik.",desc:"Membuka jalan karier baru.",next:"jobsearch",effects:{energy:-5,flags:{looking:true}}}
  ]},
  budget:{image:"budget",chapter:"Bab 1 · Keputusan",title:"Angka di Atas Meja",time:"Malam · Rumah kontrakan",speaker:"Maya",active:"maya",other:"arga",
- text:"Maya membuka buku catatan kecil. Ia menulis penghasilan, kebutuhan pokok, biaya Nara, dan sisa uang yang bisa ditabung.\n\n'Kita tidak harus langsung punya semuanya, Mas,' katanya pelan. 'Aku cuma ingin kita tahu sedang berjalan ke mana. Kalau ada yang harus ditunda, kita putuskan bersama.'\n\nArga melihat angka-angka itu. Selama ini ia menganggap urusan uang sebagai beban yang harus ia pikul sendirian. Malam ini ia sadar, keluarga bukan berarti berjalan sendiri.",
- note:"Kebiasaan kecil bisa mengubah keadaan jika dilakukan konsisten.",choices:[
-  {label:"Sepakati tabungan rumah dan sisihkan Rp100.000.",desc:"Tabungan bertambah disiplin.",next:"week",effects:{money:-100000,mood:5,flags:{saving:true}}},
-  {label:"Gunakan sebagian uang untuk ikut kursus keterampilan.",desc:"Biaya sekarang, peluang lebih besar nanti.",next:"course",effects:{money:-75000,energy:-5,flags:{course:true}}},
-  {label:"Tunda keputusan dan ajak keluarga makan sederhana.",desc:"Mood keluarga naik, tabungan belum bertambah.",next:"week",effects:{money:-45000,mood:10,hunger:20}}
+ text:"Maya menulis penghasilan, kebutuhan, dan sisa uang di buku kecilnya. [next] 'Kita nggak harus punya semuanya sekarang, Mas. Aku cuma mau kita tahu arahnya.' [next] Arga sadar, ia tak perlu memikul semuanya sendirian.",choices:[
+  {label:"Sisihkan Rp100.000 untuk tabungan rumah.",desc:"Tabungan bertambah disiplin.",next:"week",effects:{money:-100000,mood:5,flags:{saving:true}}},
+  {label:"Pakai sebagian uang untuk ikut kursus.",desc:"Biaya sekarang, peluang lebih besar nanti.",next:"course",effects:{money:-75000,energy:-5,flags:{course:true}}},
+  {label:"Tunda dulu, ajak keluarga makan sederhana.",desc:"Mood keluarga naik, tabungan belum bertambah.",next:"week",effects:{money:-45000,mood:10,hunger:20}}
  ]},
  overtime:{image:"overtime",chapter:"Bab 1 · Rutinitas",title:"Lembur yang Panjang",time:"Malam · Gudang",speaker:"Narasi",active:"arga",other:"maya",
- text:"Hari-hari berikutnya dipenuhi suara mesin dan tumpukan barang. Lembur menambah uang, tetapi tubuh Arga mulai memberi tanda. Ia beberapa kali pulang ketika Nara sudah tertidur.\n\nSuatu malam, Maya mengirim foto Nara yang tertidur sambil memeluk gambar keluarga mereka. Pesannya singkat: 'Nara nunggu Ayah.' Arga menatap layar cukup lama.",
- note:"Uang penting, tetapi waktu dan kesehatan juga bagian dari kesejahteraan.",choices:[
-  {label:"Batasi lembur dan jadwalkan waktu khusus bersama keluarga.",desc:"Mood dan energi pulih.",next:"week",effects:{energy:12,mood:10,flags:{familyTime:true}}},
-  {label:"Terus lembur untuk mengejar tabungan lebih cepat.",desc:"Uang bertambah, energi dan mood turun.",next:"week",effects:{money:200000,energy:-18,mood:-8}}
+ text:"Lembur menambah uang, tapi Arga makin lelah. Sering ia pulang saat Nara sudah tidur. [next] Maya mengirim foto Nara tertidur memeluk gambar keluarga. 'Nara nunggu Ayah.'",choices:[
+  {label:"Batasi lembur, sisihkan waktu untuk keluarga.",desc:"Mood dan energi pulih.",next:"week",effects:{energy:12,mood:10,flags:{familyTime:true}}},
+  {label:"Terus lembur demi tabungan.",desc:"Uang bertambah, energi dan mood turun.",next:"week",effects:{money:200000,energy:-18,mood:-8}}
  ]},
  jobsearch:{image:"jobsearch",chapter:"Bab 1 · Peluang",title:"Sebuah Lowongan",time:"Siang · Warung kopi",speaker:"Narasi",active:"arga",other:"bos",
- text:"Di sela istirahat, Arga menemukan lowongan koordinator operasional di sebuah perusahaan distribusi. Gajinya lebih baik, tetapi syaratnya pengalaman memimpin tim dan kemampuan mengoperasikan spreadsheet.\n\nPak Dimas, mantan atasannya, kebetulan mengirim pesan. Ia bersedia menjadi referensi jika Arga memang serius melamar. Kesempatan itu terasa dekat, tetapi Arga tahu ia perlu mempersiapkan diri.",
- note:"Kesempatan sering datang kepada orang yang bersedia belajar sebelum diminta.",choices:[
-  {label:"Hubungi Pak Dimas dan minta masukan untuk lamaran.",desc:"Membangun jaringan profesional.",next:"interview",effects:{mood:3,flags:{mentor:true}}},
-  {label:"Belajar spreadsheet setiap malam selama dua minggu.",desc:"Keterampilan meningkat, energi terpakai.",next:"interview",effects:{energy:-10,money:-25000,flags:{skill:true}}},
-  {label:"Kirim lamaran sekarang dengan kemampuan yang ada.",desc:"Cepat mencoba, persiapan terbatas.",next:"interview",effects:{energy:-2}}
+ text:"Arga menemukan lowongan koordinator operasional. Gajinya lebih baik, tapi butuh pengalaman memimpin. [next] Pak Dimas, mantan atasannya, bersedia jadi referensi.",choices:[
+  {label:"Minta masukan Pak Dimas.",desc:"Membangun jaringan profesional.",next:"interview",effects:{mood:3,flags:{mentor:true}}},
+  {label:"Belajar spreadsheet tiap malam.",desc:"Keterampilan meningkat, energi terpakai.",next:"interview",effects:{energy:-10,money:-25000,flags:{skill:true}}},
+  {label:"Langsung kirim lamaran.",desc:"Cepat mencoba, persiapan terbatas.",next:"interview",effects:{energy:-2}}
  ]},
  course:{image:"course",chapter:"Bab 1 · Belajar",title:"Investasi untuk Diri Sendiri",time:"Dua minggu kemudian",speaker:"Narasi",active:"arga",other:"maya",
- text:"Kursus singkat itu melelahkan setelah jam kerja, tetapi Arga mulai memahami pengelolaan stok, spreadsheet, dan cara memimpin tim. Maya membantu menjaga Nara saat kelas berlangsung.\n\nDi akhir kursus, instrukturnya menyarankan Arga mencoba posisi koordinator. Sertifikat kecil itu mungkin bukan tiket ajaib, tetapi menjadi bukti bahwa ia sedang bergerak.",
- note:"Keterampilan baru membuka peluang yang sebelumnya terasa jauh.",choices:[
-  {label:"Perbarui CV dan mulai melamar posisi koordinator.",desc:"Peluang karier terbuka.",next:"interview",effects:{flags:{skill:true},mood:4}},
-  {label:"Gunakan keterampilan untuk mengambil pekerjaan administrasi sampingan.",desc:"Penghasilan tambahan.",next:"week",effects:{money:125000,energy:-8,flags:{sidework:true}}}
+ text:"Kursus terasa berat sepulang kerja. Tapi Arga mulai paham soal stok dan cara memimpin tim. [next] Instrukturnya menyarankan ia melamar jadi koordinator.",choices:[
+  {label:"Perbarui CV dan mulai melamar.",desc:"Peluang karier terbuka.",next:"interview",effects:{flags:{skill:true},mood:4}},
+  {label:"Ambil kerja administrasi sampingan.",desc:"Penghasilan tambahan.",next:"week",effects:{money:125000,energy:-8,flags:{sidework:true}}}
  ]},
  interview:{image:"interview",chapter:"Bab 2 · Kesempatan",title:"Pintu yang Terbuka",time:"Senin · Pagi",speaker:"Pak Dimas",active:"bos",other:"arga",
- text:"Pak Dimas membaca CV Arga lalu mengangguk. 'Kamu pekerja keras. Tapi posisi ini bukan cuma soal datang paling pagi dan pulang paling malam. Kamu harus bisa mengambil keputusan, berkomunikasi, dan bertanggung jawab atas tim.'\n\nWawancara dijadwalkan besok. Malamnya, Arga berlatih menjawab pertanyaan sambil Maya menjadi pewawancara dadakan. Nara ikut-ikutan mengangkat tangan dan berkata, 'Ayah pasti bisa!'",
- note:"Persiapan, kejujuran, dan sikap mau belajar akan diuji.",choices:[
-  {label:"Latihan wawancara bersama Maya sampai kamu percaya diri.",desc:"Mood naik, hubungan makin kuat.",next:"interviewday",effects:{mood:8,energy:-4,flags:{prepared:true}}},
-  {label:"Istirahat cukup agar pikiran segar saat wawancara.",desc:"Energi pulih.",next:"interviewday",effects:{energy:12,health:3}},
-  {label:"Menghafal jawaban dan berlatih sendiri semalaman.",desc:"Persiapan intensif, tetapi melelahkan.",next:"interviewday",effects:{energy:-14,flags:{overprepared:true}}}
+ text:"Pak Dimas membaca CV Arga. 'Kamu pekerja keras. Tapi posisi ini butuh orang yang berani memutuskan.' [next] Wawancara besok. Maya jadi pewawancara dadakan, dan Nara bersorak, 'Ayah pasti bisa!'",choices:[
+  {label:"Latihan wawancara bersama Maya.",desc:"Mood naik, hubungan makin kuat.",next:"interviewday",effects:{mood:8,energy:-4,flags:{prepared:true}}},
+  {label:"Istirahat cukup supaya segar.",desc:"Energi pulih.",next:"interviewday",effects:{energy:12,health:3}},
+  {label:"Menghafal jawaban semalaman.",desc:"Persiapan intensif, tetapi melelahkan.",next:"interviewday",effects:{energy:-14,flags:{overprepared:true}}}
  ]},
  interviewday:{image:"interviewday",chapter:"Bab 2 · Kesempatan",title:"Hari Penentuan",time:"Selasa · Siang",speaker:"Narasi",active:"arga",other:"bos",
- text:"Ruang wawancara terasa dingin. Dua orang pewawancara menanyakan pengalaman Arga menghadapi keterlambatan pengiriman, konflik antarpekerja, dan kesalahan pencatatan stok.\n\nArga menarik napas. Ia tidak mengaku tahu segalanya. Ia menceritakan kesalahan yang pernah dibuat, bagaimana ia memperbaikinya, dan apa yang ia pelajari. Jawabannya sederhana, tetapi jujur.",
- note:"Apa pun hasilnya, kamu sudah mengambil langkah yang berani.",choices:[
-  {label:"Tekankan bahwa kamu siap belajar dan memimpin dengan adil.",desc:"Tunjukkan karakter pemimpin.",next:"offer",effects:{mood:5,flags:{honest:true}}},
-  {label:"Fokus pada target, efisiensi, dan hasil kerja.",desc:"Tunjukkan orientasi kinerja.",next:"offer",effects:{flags:{target:true}}}
+ text:"Ruang wawancara terasa dingin. Pertanyaannya soal kesalahan dan konflik kerja. [next] Arga tak berpura-pura tahu segalanya. Ia bercerita jujur tentang apa yang ia pelajari.",choices:[
+  {label:"Tunjukkan kemauan belajar dan sikap adil.",desc:"Tunjukkan karakter pemimpin.",next:"offer",effects:{mood:5,flags:{honest:true}}},
+  {label:"Tunjukkan target dan hasil kerja.",desc:"Tunjukkan orientasi kinerja.",next:"offer",effects:{flags:{target:true}}}
  ]},
  offer:{image:"offer",chapter:"Bab 2 · Hasil",title:"Kabar Baik",time:"Jumat · Sore",speaker:"Narasi",active:"arga",other:"maya",
- text:"Ponsel Arga bergetar saat ia sedang memperbaiki keran bocor. Sebuah email masuk: ia diterima sebagai koordinator operasional. Gaji pokoknya lebih tinggi, ada tunjangan, dan jadwal kerjanya lebih teratur—meski tanggung jawabnya juga bertambah.\n\nMaya membaca email itu dua kali sebelum memeluk Arga. Mereka tertawa kecil, lalu diam sejenak. Bukan karena semua masalah selesai, melainkan karena untuk pertama kalinya masa depan terasa sedikit lebih lapang.",
- note:"Pekerjaan baru memberi ruang untuk merencanakan tujuan yang lebih besar.",choices:[
-  {label:"Rayakan sederhana di rumah dan mulai susun target tabungan.",desc:"Uang bertambah dan keluarga tetap jadi prioritas.",next:"newjob",effects:{money:1200000,mood:12,job:true,flags:{newjob:true}}},
-  {label:"Beli barang baru sebagai hadiah atas kerja keras.",desc:"Rayakan sekarang, tabungan berkurang.",next:"newjob",effects:{money:850000,mood:15,job:true,flags:{newjob:true}}}
+ text:"Ponsel Arga bergetar. Email masuk: ia diterima jadi koordinator! [next] Gaji naik, jadwal lebih teratur, tanggung jawab bertambah. [next] Maya memeluknya. Masa depan terasa sedikit lebih lapang.",choices:[
+  {label:"Rayakan sederhana, susun target tabungan.",desc:"Uang bertambah dan keluarga tetap jadi prioritas.",next:"newjob",effects:{money:1200000,mood:12,job:true,flags:{newjob:true}}},
+  {label:"Beli hadiah untuk diri sendiri.",desc:"Rayakan sekarang, tabungan berkurang.",next:"newjob",effects:{money:850000,mood:15,job:true,flags:{newjob:true}}}
  ]},
  newjob:{image:"newjob",chapter:"Bab 3 · Bertumbuh",title:"Belajar Menjadi Pemimpin",time:"Enam bulan kemudian",speaker:"Narasi",active:"arga",other:"bos",
- text:"Pekerjaan baru tidak selalu mudah. Ada tim yang lebih berpengalaman, target yang ketat, dan keputusan yang tak bisa menyenangkan semua orang. Arga belajar mendengarkan sebelum memberi perintah.\n\nSuatu hari, seorang anggota tim melakukan kesalahan besar. Arga bisa saja mempermalukannya di depan semua orang. Namun ia teringat janji di malam kelahiran Nara: menjadi lebih baik bukan berarti tak pernah salah, melainkan memilih cara yang lebih baik ketika punya kuasa.",
- note:"Kepemimpinan yang sehat dimulai dari rasa hormat.",choices:[
-  {label:"Ajak anggota tim bicara empat mata dan cari solusi.",desc:"Reputasi pemimpin yang adil tumbuh.",next:"familygoal",effects:{mood:7,flags:{fairleader:true}}},
-  {label:"Tegur keras di depan tim agar kesalahan tak terulang.",desc:"Target mungkin tercapai, hubungan bisa retak.",next:"familygoal",effects:{mood:-10,flags:{harsh:true}}}
+ text:"Kerja baru tidak mudah. Target ketat, tim berpengalaman. [next] Seorang anggota tim membuat kesalahan besar. Arga bisa mempermalukannya di depan semua orang. [next] Tapi ia ingat janjinya.",choices:[
+  {label:"Bicara empat mata, cari solusi.",desc:"Reputasi pemimpin yang adil tumbuh.",next:"familygoal",effects:{mood:7,flags:{fairleader:true}}},
+  {label:"Tegur keras di depan tim.",desc:"Target mungkin tercapai, hubungan bisa retak.",next:"familygoal",effects:{mood:-10,flags:{harsh:true}}}
  ]},
  week:{image:"week",chapter:"Bab 2 · Keseimbangan",title:"Hari-hari yang Bergerak",time:"Beberapa bulan kemudian",speaker:"Narasi",active:"maya",other:"arga",
- text:"Waktu berjalan dalam rutinitas: bekerja, mengurus rumah, menemani Nara, dan mencoba menyisihkan sedikit demi sedikit. Ada bulan ketika tabungan bertambah. Ada bulan ketika ban kendaraan bocor atau Nara demam dan rencana harus berubah.\n\nMaya mengingatkan bahwa hidup bukan perlombaan dengan keluarga lain. Yang penting, keputusan hari ini tidak menjauhkan mereka dari mimpi bersama.",
- note:"Jaga energi dan kesehatan. Keluarga membutuhkanmu dalam keadaan baik.",choices:[
-  {label:"Ambil pekerjaan sampingan kecil yang tidak mengganggu waktu keluarga.",desc:"Penghasilan bertambah, energi sedikit berkurang.",next:"familygoal",effects:{money:250000,energy:-8,flags:{sidework:true}}},
-  {label:"Fokus pada pekerjaan utama dan kesehatan keluarga.",desc:"Energi dan mood pulih.",next:"familygoal",effects:{energy:15,mood:7,health:5}}
+ text:"Hari-hari berjalan dalam rutinitas: kerja, urus rumah, temani Nara. [next] Ada bulan tabungan naik. Ada bulan ban bocor atau Nara demam. [next] Kata Maya, hidup bukan lomba.",choices:[
+  {label:"Ambil kerja sampingan kecil.",desc:"Penghasilan bertambah, energi sedikit berkurang.",next:"familygoal",effects:{money:250000,energy:-8,flags:{sidework:true}}},
+  {label:"Fokus pada kerja utama dan kesehatan.",desc:"Energi dan mood pulih.",next:"familygoal",effects:{energy:15,mood:7,health:5}}
  ]},
  familygoal:{image:"familygoal",chapter:"Bab 3 · Masa Depan",title:"Mimpi yang Mulai Terlihat",time:"Nara berusia enam tahun",speaker:"Maya",active:"maya",other:"arga",
- text:"Nara kini mulai masuk usia sekolah. Ia suka menggambar rumah dengan halaman luas, sepeda di teras, dan kamar kecil penuh buku. Di bagian atas kertas, ia menulis dengan huruf yang belum rapi: 'RUMAH KITA'.\n\nMaya menyimpan gambar itu di dekat kalender. 'Kita perlu pilih prioritas,' katanya. 'Rumah, kendaraan, atau sekolah Nara. Semuanya penting, tapi mungkin tidak bisa sekaligus.'",
- note:"Pilihan berikut akan menentukan prioritas keluarga dan akhir perjalanan.",choices:[
-  {label:"Prioritaskan dana pendidikan dan sekolah Nara.",desc:"Masa depan anak didahulukan.",next:"school",effects:{money:-200000,mood:6,flags:{schoolFirst:true}}},
-  {label:"Prioritaskan uang muka rumah sendiri.",desc:"Mulai mengejar tempat tinggal tetap.",next:"house",effects:{money:-100000,mood:3,flags:{houseFirst:true}}},
-  {label:"Perbaiki kendaraan agar perjalanan keluarga lebih aman.",desc:"Kenyamanan dan mobilitas meningkat.",next:"vehicle",effects:{money:-100000,mood:5,flags:{vehicleFirst:true}}}
+ text:"Nara menggambar rumah besar bertuliskan 'RUMAH KITA'. [next] Maya menempelnya dekat kalender. 'Kita harus pilih prioritas: rumah, kendaraan, atau sekolah Nara.'",choices:[
+  {label:"Dana sekolah Nara.",desc:"Masa depan anak didahulukan.",next:"school",effects:{money:-200000,mood:6,flags:{schoolFirst:true}}},
+  {label:"Uang muka rumah.",desc:"Mulai mengejar tempat tinggal tetap.",next:"house",effects:{money:-100000,mood:3,flags:{houseFirst:true}}},
+  {label:"Perbaiki kendaraan.",desc:"Kenyamanan dan mobilitas meningkat.",next:"vehicle",effects:{money:-100000,mood:5,flags:{vehicleFirst:true}}}
  ]},
  school:{image:"school",chapter:"Bab 4 · Pendidikan",title:"Gerbang Sekolah",time:"Pagi · Pendaftaran",speaker:"Narasi",active:"arga",other:"bayi",
- text:"Arga dan Maya mengunjungi sekolah yang direkomendasikan tetangga. Ruang kelasnya terang, gurunya ramah, dan ada perpustakaan kecil. Biayanya lebih tinggi dari sekolah terdekat, tetapi program belajarnya sesuai dengan kebutuhan Nara.\n\nNara menggenggam tangan Arga. 'Ayah, aku boleh belajar menggambar di sini?' Pertanyaan itu membuat semua brosur dan angka biaya terasa lebih nyata.",
- note:"Pendidikan yang baik juga membutuhkan waktu, perhatian, dan dukungan orang tua.",choices:[
-  {label:"Daftarkan Nara dan sesuaikan gaya hidup untuk membayar biaya sekolah.",desc:"Biaya bertambah, tujuan pendidikan tercapai.",next:"finale",effects:{money:-350000,mood:10,school:true}},
-  {label:"Pilih sekolah yang lebih terjangkau dan sisihkan dana kegiatan belajar.",desc:"Tetap memberi pendidikan baik dengan anggaran seimbang.",next:"finale",effects:{money:-150000,mood:7,school:true}}
+ text:"Mereka melihat sekolah yang direkomendasikan tetangga. Kelasnya terang, gurunya ramah, tapi biayanya lebih mahal. [next] Nara menggenggam tangan Arga. 'Ayah, aku boleh belajar menggambar di sini?'",choices:[
+  {label:"Daftar di sini, atur ulang pengeluaran.",desc:"Biaya bertambah, tujuan pendidikan tercapai.",next:"finale",effects:{money:-350000,mood:10,school:true}},
+  {label:"Pilih sekolah yang lebih terjangkau.",desc:"Tetap memberi pendidikan baik dengan anggaran seimbang.",next:"finale",effects:{money:-150000,mood:7,school:true}}
  ]},
  house:{image:"house",chapter:"Bab 4 · Tempat Pulang",title:"Kunci Rumah Pertama",time:"Akhir pekan · Perumahan",speaker:"Narasi",active:"arga",other:"maya",
- text:"Mereka melihat rumah sederhana di pinggir kota. Bukan rumah besar, tetapi cukup untuk tiga orang dan punya ruang kecil yang bisa menjadi tempat Nara belajar. Arga menghitung uang muka, cicilan, biaya perawatan, serta jarak ke tempat kerja.\n\nMaya mengingatkan, 'Jangan sampai kita punya rumah tapi setiap bulan kehilangan ketenangan.' Mereka sepakat hanya melangkah jika cicilan masih masuk akal.",
- note:"Rumah yang baik bukan hanya bangunan, tetapi tempat keluarga merasa aman.",choices:[
-  {label:"Ambil rumah sederhana dengan cicilan yang terukur.",desc:"Komitmen jangka panjang dimulai.",next:"finale",effects:{money:-500000,mood:9,home:true}},
-  {label:"Tunda pembelian dan tambah tabungan uang muka.",desc:"Lebih lambat, tetapi lebih aman.",next:"finale",effects:{money:100000,mood:5,flags:{patient:true}}}
+ text:"Mereka melihat rumah sederhana di pinggir kota. Kecil, tapi ada ruang belajar untuk Nara. [next] Arga menghitung cicilan. Kata Maya, 'Jangan sampai punya rumah tapi kehilangan ketenangan.'",choices:[
+  {label:"Ambil rumah dengan cicilan terukur.",desc:"Komitmen jangka panjang dimulai.",next:"finale",effects:{money:-500000,mood:9,home:true}},
+  {label:"Tunda dan tambah tabungan.",desc:"Lebih lambat, tetapi lebih aman.",next:"finale",effects:{money:100000,mood:5,flags:{patient:true}}}
  ]},
  vehicle:{image:"vehicle",chapter:"Bab 4 · Perjalanan",title:"Perjalanan yang Lebih Aman",time:"Sabtu · Bengkel kendaraan",speaker:"Maya",active:"maya",other:"arga",
- text:"Kendaraan lama mereka sering mogok saat hujan. Setelah berdiskusi dengan mekanik dan membandingkan biaya, Arga sadar bahwa kendaraan yang lebih baru bukan sekadar simbol keberhasilan. Ini soal keselamatan dan keandalan saat mengantar Nara sekolah atau membawa keluarga berobat.\n\nMereka tidak ingin membeli sesuatu hanya demi terlihat berhasil. Mereka ingin sesuatu yang benar-benar berguna.",
- note:"Jangan biarkan cicilan kendaraan mengorbankan kebutuhan pokok.",choices:[
-  {label:"Tukar tambah ke kendaraan keluarga yang lebih layak.",desc:"Mobilitas keluarga meningkat.",next:"finale",effects:{money:-350000,mood:9,vehicle:true}},
-  {label:"Rawat kendaraan lama dan tambah tabungan.",desc:"Keputusan hemat untuk sementara.",next:"finale",effects:{money:-75000,mood:4,flags:{maintained:true}}}
+ text:"Kendaraan lama sering mogok saat hujan. [next] Ini soal keselamatan saat mengantar Nara sekolah dan membawa keluarga berobat.",choices:[
+  {label:"Tukar tambah ke kendaraan yang layak.",desc:"Mobilitas keluarga meningkat.",next:"finale",effects:{money:-350000,mood:9,vehicle:true}},
+  {label:"Rawat yang lama, tambah tabungan.",desc:"Keputusan hemat untuk sementara.",next:"finale",effects:{money:-75000,mood:4,flags:{maintained:true}}}
  ]},
  finale:{image:"finale",chapter:"Epilog",title:"Be a Father",time:"Beberapa tahun kemudian",speaker:"Narasi",active:"arga",other:"maya",
- text:"Pada suatu malam, Arga kembali duduk di samping Maya. Di meja ada buku tabungan, gambar rumah buatan Nara, dan daftar rencana yang dulu terasa mustahil. Mereka belum memiliki hidup sempurna. Masih ada tagihan, hari melelahkan, dan keputusan yang harus dipikirkan matang-matang.\n\nNamun Arga bukan lagi pria yang menyimpan semua beban sendirian. Ia belajar meminta saran, mengatur uang, menjaga kesehatan, dan hadir untuk keluarganya. Maya pun tumbuh sebagai rekan seperjalanan, bukan sekadar orang yang menunggu di rumah.\n\nArga menatap Nara yang tertidur. Ia teringat malam ketika dua bayi lahir di dua rumah sakit berbeda, hanya berselang satu jam. Malam itu ia membuat janji. Hari ini, ia mengerti bahwa janji bukan satu kalimat besar—janji adalah pilihan kecil yang ditepati berulang kali.",
- note:"Lihat ringkasan perjalananmu. Ini bukan akhir dari semua mimpi, melainkan awal bab berikutnya.",choices:[
-  {label:"Lihat perjalanan dan akhir keluargamu.",desc:"Tampilkan hasil dari pilihan-pilihanmu.",next:"ending",effects:{}}
+ text:"Malam itu Arga duduk bersama Maya. Di meja ada buku tabungan dan gambar rumah buatan Nara. [next] Hidup belum sempurna, tapi Arga tak lagi memikul semuanya sendirian. [next] Ia menatap Nara yang tertidur dan mengingat janjinya. [next] Janji bukan satu kalimat besar. Janji adalah pilihan kecil yang ditepati berulang kali.",
+ note:"Lihat ringkasan perjalananmu.",choices:[
+  {label:"Lihat akhir perjalanan keluargamu.",desc:"Tampilkan hasil dari pilihan-pilihanmu.",next:"ending",effects:{}}
  ]},
  ending:{image:"ending",chapter:"Akhir Bab Pertama",title:"Satu Janji, Banyak Langkah",time:"Masa depan",speaker:"Narasi",active:"maya",other:"arga",
- text:"Setiap keluarga punya definisi berhasil yang berbeda. Bagi Arga, keberhasilan bukan hanya angka di rekening atau alamat rumah yang lebih bagus. Keberhasilan adalah ketika keluarganya merasa aman, didengar, dan punya kesempatan untuk tumbuh.\n\nTerima kasih telah menjalani perjalanan ini. Kisah Arga, Maya, dan Nara masih bisa berlanjut—karena masa depan selalu dibentuk oleh pilihan berikutnya.",
- note:"Tekan 'Mulai bab berikutnya' untuk mengulang perjalanan dengan kondisi dan pilihan berbeda.",choices:[
-  {label:"Mulai bab berikutnya dari awal.",desc:"Perjalanan baru, keputusan baru.",next:"restart",effects:{}}
+ text:"Setiap keluarga punya arti berhasil sendiri. Bagi Arga, itu saat keluarganya merasa aman dan didengar. [next] Terima kasih sudah bermain. Masa depan dibentuk oleh pilihan berikutnya.",
+ note:"Mulai lagi dengan pilihan berbeda.",choices:[
+  {label:"Main lagi dari awal.",desc:"Perjalanan baru, keputusan baru.",next:"restart",effects:{}}
  ]}
 };
 function clamp(v){return Math.max(0,Math.min(100,v))}
@@ -379,6 +368,25 @@ async function renderStage(s,page){
  if(tok!==stageToken)return;
  stage.innerHTML=`<div class="sprites">${spriteMarkup(ids[0],urls[0],true)}${spriteMarkup(ids[1],urls[1],false)}</div>`;
 }
+let typedKey="";
+const typer={timer:null,full:"",note:"",done:true};
+function stopTyping(){clearInterval(typer.timer);typer.done=true}
+function finishTyping(){
+ clearInterval(typer.timer);typer.done=true;
+ document.getElementById("narration").textContent=typer.full;
+ document.getElementById("subnote").textContent=typer.note;
+}
+// Teks muncul huruf demi huruf. Bagian yang belum tampil tetap memakan tempat (tak terlihat) agar kotak tidak melompat.
+function startTyping(text,note){
+ stopTyping();
+ typer.full=text;typer.note=note;typer.done=false;
+ const el=document.getElementById("narration");
+ document.getElementById("subnote").textContent="";
+ let i=0;
+ const paint=()=>{el.innerHTML=esc(text.slice(0,i))+'<span class="rest">'+esc(text.slice(i))+'</span>'};
+ paint();
+ typer.timer=setInterval(()=>{i++;if(i>=text.length){finishTyping();return}paint()},24);
+}
 let pageIdx=0,pageScene=null;
 // Teks scene dipecah jadi beberapa halaman: pakai penanda [next], atau tiap paragraf (baris kosong).
 function pagesOf(s){
@@ -410,16 +418,22 @@ function render(){
  renderStats();
  const s=scenes[state.scene];if(!s)return;
  if(pageScene!==state.scene){pageScene=state.scene;pageIdx=0;showCaption(s)}
- const pages=pagesOf(s);
- if(pageIdx>pages.length-1)pageIdx=pages.length-1;
- const lastPage=pageIdx>=pages.length-1;
+ const pages=pagesOf(s),n=pages.length;
  const hasChoices=!!(s.choices&&s.choices.length);
- const optionsMode=lastPage&&hasChoices;
+ // Setelah halaman teks terakhir, layar pilihan tampil terpisah (tanpa kotak narasi)
+ const maxIdx=hasChoices?n:n-1;
+ if(pageIdx>maxIdx)pageIdx=maxIdx;
+ const optionsMode=hasChoices&&pageIdx>=n;
+ const lastPage=pageIdx===n-1;
  // Label di atas teks: status waktu (narasi) atau nama pembicara + waktu
  const who=s.speaker==="Arga"?playerName:s.speaker;
  document.getElementById("speaker").textContent=(s.speaker==="Narasi"||!s.speaker)?s.time:(who+" · "+s.time);
- document.getElementById("narration").textContent=pages[pageIdx].replaceAll("Arga",playerName);
- document.getElementById("subnote").textContent=lastPage?(s.note||""):"";
+ if(optionsMode){stopTyping()}
+ else{
+  const txt=pages[pageIdx].replaceAll("Arga",playerName);
+  const key=state.scene+"|"+pageIdx+"|"+txt;
+  if(key!==typedKey){typedKey=key;startTyping(txt,lastPage?(s.note||""):"")}
+ }
  document.getElementById("vn").classList.toggle("is-options",optionsMode);
  renderStage(s,pageIdx);
  renderBadge();
@@ -428,9 +442,9 @@ function render(){
  if(!optionsMode)return;
  const options=[...s.choices];
  const supplements=[
-  {label:"Ajak keluarga berdiskusi sebelum menentukan langkah.",desc:"Hubungan dan kepercayaan menjadi prioritas.",effects:{mood:4},trait:"family"},
-  {label:"Pilih langkah yang paling aman untuk jangka panjang.",desc:"Utamakan kestabilan dan kesehatan.",effects:{health:3,energy:2},trait:"caution"},
-  {label:"Ambil inisiatif dan berani mencoba peluang baru.",desc:"Bergerak maju meski ada tantangan.",effects:{energy:-3,mood:2},trait:"ambition"}
+  {label:"Ajak keluarga berdiskusi dulu.",desc:"Hubungan dan kepercayaan menjadi prioritas.",effects:{mood:4},trait:"family"},
+  {label:"Pilih langkah paling aman.",desc:"Utamakan kestabilan dan kesehatan.",effects:{health:3,energy:2},trait:"caution"},
+  {label:"Berani mencoba peluang baru.",desc:"Bergerak maju meski ada tantangan.",effects:{energy:-3,mood:2},trait:"ambition"}
  ];
  let si=0;
  while(options.length<4){
@@ -446,24 +460,26 @@ function render(){
 }
 // Maju: halaman berikutnya, atau scene berikutnya jika tidak ada pilihan
 function advance(){
+ // Ketuk saat teks masih berjalan: tampilkan semuanya langsung
+ if(!typer.done){finishTyping();return}
  const s=scenes[state.scene];if(!s)return;
- if(pageIdx<pagesOf(s).length-1){pageIdx++;render();return}
- if(s.choices&&s.choices.length)return;
+ const n=pagesOf(s).length,hasChoices=!!(s.choices&&s.choices.length);
+ if(hasChoices){if(pageIdx<n){pageIdx++;render()}return}
+ if(pageIdx<n-1){pageIdx++;render();return}
  if(s.next&&scenes[s.next]){state.scene=s.next;render()}
 }
 // SKIP: lompat ke pilihan percakapan berikutnya
 function skipToChoice(){
  for(let g=0;g<40;g++){
   const s=scenes[state.scene];if(!s)break;
-  if(s.choices&&s.choices.length){pageScene=state.scene;pageIdx=pagesOf(s).length-1;break}
+  if(s.choices&&s.choices.length){pageScene=state.scene;pageIdx=pagesOf(s).length;break}
   if(!s.next||!scenes[s.next])break;
   state.scene=s.next;
  }
  render();
 }
 document.getElementById("nextBtn").addEventListener("click",e=>{e.stopPropagation();advance()});
-document.getElementById("dbox").addEventListener("click",advance);
-document.getElementById("stage").addEventListener("click",advance);
+document.getElementById("vn").addEventListener("click",e=>{if(e.target.closest("button"))return;advance()});
 document.getElementById("skipBtn").addEventListener("click",skipToChoice);
 document.getElementById("badgeBtn").addEventListener("click",()=>document.getElementById("sheet").classList.add("show"));
 document.getElementById("sheetClose").addEventListener("click",()=>document.getElementById("sheet").classList.remove("show"));
@@ -496,15 +512,15 @@ function showEnding(){
  const traits=state.traits||{family:0,ambition:0,discipline:0,empathy:0,caution:0};
  const ranked=Object.entries(traits).sort((a,b)=>b[1]-a[1]);
  const personality={
-  family:"Kamu adalah sosok yang mengutamakan keluarga. Bagimu, keberhasilan tidak berarti banyak jika orang-orang tercinta merasa ditinggalkan. Kamu berusaha hadir, mendengar, dan membangun keputusan bersama.",
-  ambition:"Kamu adalah sosok yang berorientasi pada kemajuan. Kamu berani mengambil kesempatan dan berusaha meningkatkan keadaan keluarga. Tantanganmu adalah menjaga agar ambisi tetap seimbang dengan waktu dan kesehatan.",
-  discipline:"Kamu adalah sosok yang terencana dan disiplin. Kamu percaya masa depan dibangun melalui kebiasaan kecil, pengelolaan uang, dan keputusan yang konsisten.",
-  empathy:"Kamu adalah sosok yang peduli dan menghargai orang lain. Kamu cenderung memilih komunikasi, pengertian, dan kepemimpinan yang manusiawi.",
-  caution:"Kamu adalah sosok yang berhati-hati dan mempertimbangkan risiko. Kamu tidak mudah tergoda hasil instan dan lebih memilih langkah yang aman serta berkelanjutan."
+  family:"Kamu mengutamakan keluarga. Bagimu, sukses tak berarti jika orang tercinta merasa ditinggalkan.",
+  ambition:"Kamu berani mengambil peluang. Tantanganmu: menjaga ambisi tetap seimbang dengan waktu dan kesehatan.",
+  discipline:"Kamu terencana dan disiplin. Masa depan, bagimu, dibangun dari kebiasaan kecil.",
+  empathy:"Kamu peduli pada orang lain dan memilih bicara, memahami, serta memimpin dengan manusiawi.",
+  caution:"Kamu berhati-hati dan tak mudah tergoda hasil instan. Kamu memilih langkah aman dan berkelanjutan."
  };
- const lead=ranked[0]&&ranked[0][1]>0?personality[ranked[0][0]]:"Kamu adalah sosok yang masih mencari keseimbangan. Sepanjang perjalanan, kamu belajar bahwa menjadi pasangan dan orang tua yang baik membutuhkan keberanian untuk mengevaluasi diri dan terus bertumbuh.";
+ const lead=ranked[0]&&ranked[0][1]>0?personality[ranked[0][0]]:"Kamu masih mencari keseimbangan, dan itu wajar. Menjadi orang tua yang baik berarti terus belajar.";
  document.getElementById("endingTitle").textContent=wins.length>=3?"Banyak mimpi mulai terwujud":wins.length?"Langkah kecil yang berarti":"Perjalanan masih panjang";
- document.getElementById("endingText").textContent=`Dalam perjalanan ini, keluarga ${playerName} berhasil membangun ${achieved}. Tabungan yang tersisa: ${money(state.money)}.\n\nGambaran dirimu dari keputusan-keputusan yang kamu ambil:\n${lead}\n\nIni bukan label yang mutlak. Kamu dibentuk oleh banyak pilihan, dan kamu masih bisa berubah. Yang paling penting adalah bagaimana kamu memperlakukan keluarga saat mengejar masa depan bersama.`;
+ document.getElementById("endingText").textContent=`Keluargamu berhasil membangun ${achieved}. Sisa tabungan: ${money(state.money)}.\n\n${lead}\n\nIni bukan label mutlak. Kamu masih bisa berubah.`;
  document.getElementById("overlay").classList.add("show");
 }
 document.getElementById("continueBtn").onclick=()=>document.getElementById("overlay").classList.remove("show");
