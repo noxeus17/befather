@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#191919">
-<meta name="description" content="Rumah untuk Kita — game cerita interaktif tentang keluarga, pilihan, dan masa depan.">
-<title>Rumah untuk Kita — Interactive Story</title>
+<meta name="description" content="Be a Father — game cerita interaktif tentang keluarga, pilihan, dan masa depan.">
+<title>Be a Father — Interactive Story</title>
 <style>
 :root{
   color-scheme:dark;
@@ -32,6 +32,7 @@ button{font:inherit}
 .stat{margin:0 0 12px}
 .stat-top{display:flex;justify-content:space-between;gap:8px;font:12px system-ui;color:#a8b0b0;margin-bottom:5px}
 .stat-top b{color:var(--ink)}
+.stat-top .ic,.stat-top .nm{font-style:normal}
 .track{height:8px;border-radius:20px;background:#333;overflow:hidden}
 .fill{height:100%;width:50%;border-radius:20px;background:var(--teal);transition:width .35s}
 .money{background:#1b2a27;border:1px solid #27403a;border-radius:14px;padding:11px 12px;margin-top:10px}
@@ -87,18 +88,38 @@ button{font:inherit}
 .modal p{font:15px/1.6 Arial,Helvetica,system-ui,sans-serif;color:#b5bdbf}
 .modal button{background:var(--teal);color:#0f1f1c;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font:600 13px system-ui}
 @media(max-width:760px){
- .app{padding:10px 10px 22px}.top{margin-bottom:10px}.brand span{font-size:22px}
- .layout{grid-template-columns:1fr;gap:10px}.sidebar{position:static;padding:12px}
- .profile-head{padding-bottom:9px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:0 13px;padding-top:10px}
- .stat{margin-bottom:9px}.money{margin-top:2px}.goal{display:none}.dayline{margin-top:8px}
- .story-card{min-height:calc(100dvh - 245px);border-radius:18px}
- .scene-top{padding:15px 16px 10px}.scene-title{font-size:21px}
- .stage{min-height:160px;padding:13px 10px 4px;gap:5px}
- .portrait{height:112px;font-size:61px}.person{width:34%}.person-name{font-size:10px}
- .scene-img{height:210px}
- .dialogue{padding:13px 17px 4px}.narration{font-size:16px;line-height:1.55}
- .choices{padding:14px 14px 17px;grid-template-columns:1fr;gap:8px}
- .choice{min-height:0;padding:12px 13px}.footer{padding:0 16px 13px}
+ .app{padding:8px 8px 18px}
+ .top{margin-bottom:8px;gap:8px}
+ .brand{font-size:9px;letter-spacing:.14em}.brand span{font-size:18px;margin-top:2px}
+ .top-actions{gap:5px}.small-btn{padding:6px 9px;font-size:11px;white-space:nowrap}
+ .layout{grid-template-columns:1fr;gap:8px}
+ /* HUD kecil ala game kos */
+ .sidebar{position:static;padding:7px;border-radius:16px;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);grid-template-rows:auto auto;gap:5px 8px;align-items:stretch}
+ .profile-head{grid-column:1;grid-row:1;padding:6px 8px;border:0;border-radius:12px;gap:7px;background:linear-gradient(135deg,#e2b256,#c98f2f);color:#2a1f08}
+ .avatar-mini{width:34px;height:34px;border-radius:10px;font-size:20px;flex:none;background:#fff3d6;border:2px solid #2a1f0822}
+ .profile-head strong{font-size:12px;line-height:1.15;color:#2a1f08}
+ .profile-head small{font-size:9px;line-height:1.2;color:#5b4416}
+ .stats{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding:2px 2px 0;align-content:center}
+ .stat{margin:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px}
+ .stat-top{display:contents;margin:0}
+ .stat-top span{order:1;font-size:11px;line-height:1}
+ .stat-top span .nm{display:none}
+ .track{order:2;height:6px}
+ .stat-top b{order:3;font-size:10px;min-width:24px;text-align:right}
+ .money{grid-column:2;grid-row:2;margin:0;padding:4px 8px;border-radius:9px;display:flex;align-items:center}
+ .money small{display:none}
+ .money strong{font-size:13px}
+ .money strong::before{content:"💰 ";font-size:11px}
+ .goal{display:none}
+ .dayline{grid-column:1;grid-row:2;margin:0;font-size:9px;line-height:1.3;align-self:center;padding-left:2px}
+ .story-card{min-height:calc(100dvh - 150px);border-radius:16px}
+ .scene-top{padding:12px 15px 9px}.scene-title{font-size:19px}.chapter{font-size:9px}.time-pill{font-size:10px;padding:5px 9px}
+ .stage{min-height:150px;padding:12px 10px 4px;gap:5px}
+ .portrait{height:104px;font-size:58px}.person{width:34%}.person-name{font-size:10px}
+ .scene-img{height:200px}
+ .dialogue{padding:12px 16px 4px}.narration{font-size:15px;line-height:1.55}
+ .choices{padding:12px 13px 15px;grid-template-columns:1fr;gap:7px}
+ .choice{min-height:0;padding:11px 13px}.footer{padding:0 16px 11px}
 }
 @media(min-width:761px) and (max-width:900px){.layout{grid-template-columns:235px 1fr}.sidebar{padding:13px}}
 </style>
@@ -106,7 +127,7 @@ button{font:inherit}
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand">Interactive family story <span>Rumah untuk Kita</span></div>
+    <div class="brand">Interactive family story <span>Be a Father</span></div>
     <div class="top-actions">
       <button class="small-btn" id="nameBtn">Nama pemain</button>
       <button class="small-btn" id="saveBtn">Simpan</button>
@@ -274,7 +295,7 @@ const scenes = {
   {label:"Tukar tambah ke kendaraan keluarga yang lebih layak.",desc:"Mobilitas keluarga meningkat.",next:"finale",effects:{money:-350000,mood:9,vehicle:true}},
   {label:"Rawat kendaraan lama dan tambah tabungan.",desc:"Keputusan hemat untuk sementara.",next:"finale",effects:{money:-75000,mood:4,flags:{maintained:true}}}
  ]},
- finale:{chapter:"Epilog",title:"Rumah untuk Kita",time:"Beberapa tahun kemudian",speaker:"Narasi",active:"arga",other:"maya",
+ finale:{chapter:"Epilog",title:"Be a Father",time:"Beberapa tahun kemudian",speaker:"Narasi",active:"arga",other:"maya",
  text:"Pada suatu malam, Arga kembali duduk di samping Maya. Di meja ada buku tabungan, gambar rumah buatan Nara, dan daftar rencana yang dulu terasa mustahil. Mereka belum memiliki hidup sempurna. Masih ada tagihan, hari melelahkan, dan keputusan yang harus dipikirkan matang-matang.\n\nNamun Arga bukan lagi pria yang menyimpan semua beban sendirian. Ia belajar meminta saran, mengatur uang, menjaga kesehatan, dan hadir untuk keluarganya. Maya pun tumbuh sebagai rekan seperjalanan, bukan sekadar orang yang menunggu di rumah.\n\nArga menatap Nara yang tertidur. Ia teringat malam ketika dua bayi lahir di dua rumah sakit berbeda, hanya berselang satu jam. Malam itu ia membuat janji. Hari ini, ia mengerti bahwa janji bukan satu kalimat besar—janji adalah pilihan kecil yang ditepati berulang kali.",
  note:"Lihat ringkasan perjalananmu. Ini bukan akhir dari semua mimpi, melainkan awal bab berikutnya.",choices:[
   {label:"Lihat perjalanan dan akhir keluargamu.",desc:"Tampilkan hasil dari pilihan-pilihanmu.",next:"ending",effects:{}}
@@ -296,7 +317,7 @@ function apply(e={}){
 }
 function renderStats(){
  const items=[["Energi","energy","⚡"],["Kenyang","hunger","🍲"],["Mood","mood","☀️"],["Kesehatan","health","♥"]];
- document.getElementById("stats").innerHTML=items.map(([n,k,ic])=>`<div class="stat"><div class="stat-top"><span>${ic} ${n}</span><b>${state[k]}%</b></div><div class="track"><div class="fill" style="width:${state[k]}%;background:${state[k]<30?'#d07a7a':state[k]<55?'#d9a74f':'#4fb3a6'}"></div></div></div>`).join("");
+ document.getElementById("stats").innerHTML=items.map(([n,k,ic])=>`<div class="stat"><div class="stat-top"><span title="${n}"><i class="ic">${ic}</i><em class="nm"> ${n}</em></span><b>${state[k]}%</b></div><div class="track"><div class="fill" style="width:${state[k]}%;background:${state[k]<30?'#d07a7a':state[k]<55?'#d9a74f':'#4fb3a6'}"></div></div></div>`).join("");
  document.getElementById("cash").textContent=money(state.money);
  ["job","home","vehicle","school"].forEach(k=>{const el=document.getElementById("g"+k);el.classList.toggle("done",state[k]);el.querySelector(".dot").textContent=state[k]?"✓":({"job":"1","home":"2","vehicle":"3","school":"4"}[k])});
  document.getElementById("dayline").textContent=`Hari ${state.day} · ${state.job?"Karier berkembang":"Awal perjalanan"}`;
