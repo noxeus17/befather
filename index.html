@@ -18,7 +18,7 @@ button{font:inherit}
 .app{max-width:1120px;margin:0 auto;padding:18px 18px 34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .brand{font:700 13px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8fa3a0}
-.brand span{display:block;font:600 25px Arial,Helvetica,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:4px}
+.brand span{display:block;font:600 25px Arial,Helvetica,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:0}
 .top-actions{display:flex;gap:8px}
 .small-btn{border:1px solid #3a3a3a;background:#262626;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 12px system-ui;cursor:pointer}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
@@ -90,7 +90,7 @@ button{font:inherit}
 @media(max-width:760px){
  .app{padding:8px 8px 18px}
  .top{margin-bottom:8px;gap:8px}
- .brand{font-size:9px;letter-spacing:.14em}.brand span{font-size:18px;margin-top:2px}
+ .brand span{font-size:20px;margin-top:0}
  .top-actions{gap:5px}.small-btn{padding:6px 9px;font-size:11px;white-space:nowrap}
  .layout{grid-template-columns:1fr;gap:8px}
  /* HUD kecil ala game kos */
@@ -127,7 +127,7 @@ button{font:inherit}
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand">Interactive family story <span>Be a Father</span></div>
+    <div class="brand"><span>Be a Father</span></div>
     <div class="top-actions">
       <button class="small-btn" id="nameBtn">Nama pemain</button>
       <button class="small-btn" id="saveBtn">Simpan</button>
@@ -136,7 +136,7 @@ button{font:inherit}
   </header>
   <main class="layout">
     <aside class="sidebar">
-      <div class="profile-head"><div class="avatar-mini">👨🏻</div><div><strong id="playerNameLabel">Arga Pratama</strong><small>Suami · Ayah · 27 tahun</small></div></div>
+      <div class="profile-head"><div class="avatar-mini">👨🏻</div><div><strong id="playerNameLabel">Arga</strong><small>Suami · Ayah · 27 tahun</small></div></div>
       <div class="stats" id="stats"></div>
       <div class="money"><small>UANG DI TABUNGAN</small><strong id="cash">Rp 0</strong></div>
       <div class="goal">
@@ -423,13 +423,13 @@ function showEnding(){
  document.getElementById("overlay").classList.add("show");
 }
 document.getElementById("continueBtn").onclick=()=>document.getElementById("overlay").classList.remove("show");
-document.getElementById("nameBtn").onclick=()=>{const entered=prompt("Siapa nama karakter utama? (Maksimal 24 karakter)",playerName);if(entered!==null){const clean=entered.trim().slice(0,24);if(clean){playerName=clean;document.getElementById("playerNameLabel").textContent=playerName+" Pratama";people.arga.name=playerName;render();try{localStorage.setItem("rumahUntukKitaName",playerName)}catch(e){}toast("Nama pemain diperbarui.")}}};
+document.getElementById("nameBtn").onclick=()=>{const entered=prompt("Siapa nama karakter utama? (Maksimal 24 karakter)",playerName);if(entered!==null){const clean=entered.trim().slice(0,24);if(clean){playerName=clean;document.getElementById("playerNameLabel").textContent=playerName;people.arga.name=playerName;render();try{localStorage.setItem("rumahUntukKitaName",playerName)}catch(e){}toast("Nama pemain diperbarui.")}}};
 document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));localStorage.setItem("rumahUntukKitaName",playerName);toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("Mulai ulang cerita dari awal? Progress saat ini akan diganti."))reset()};
 function reset(){state={...initial,flags:{},traits:{family:0,ambition:0,discipline:0,empathy:0,caution:0}};document.getElementById("overlay").classList.remove("show");render();toast("Cerita dimulai kembali.")}
 // Restore local save automatically when available.
 try{const savedName=localStorage.getItem("rumahUntukKitaName");if(savedName){playerName=savedName;people.arga.name=playerName}const saved=localStorage.getItem("rumahUntukKitaSave");if(saved){const parsed=JSON.parse(saved);if(parsed&&scenes[parsed.scene])state={...initial,...parsed,flags:parsed.flags||{},traits:parsed.traits||{family:0,ambition:0,discipline:0,empathy:0,caution:0}}}}catch(e){}
-document.getElementById("playerNameLabel").textContent=playerName+" Pratama";
+document.getElementById("playerNameLabel").textContent=playerName;
 render();
 </script>
 </body>
