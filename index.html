@@ -121,6 +121,8 @@ button{font:inherit;cursor:pointer}
 .dayline{font:11px system-ui;color:#7d8688;margin-top:13px}
 .sheet-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .sheet-actions button{flex:1;background:#2a2a2a;color:var(--ink);border:1px solid #3a3a3a;padding:10px 8px;font:600 12px system-ui;white-space:nowrap}
+.modal{max-height:90dvh;overflow-y:auto}#endingText{white-space:pre-line}.modal button+button{margin-left:8px;background:#2a2a2a;color:#ececec}
+.tmsg{font:700 11px system-ui;color:#e9c37c;margin-bottom:3px}.tbar{height:5px;border-radius:3px;background:#d9a74f;transform-origin:left;animation:tb 5s linear forwards;margin-bottom:4px}@keyframes tb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(max-height:720px){.narration{font-size:14px}.opt{min-height:44px;padding-top:7px;padding-bottom:7px}.opt strong{font-size:13px}}
 </style>
 </head>
@@ -170,14 +172,17 @@ button{font:inherit;cursor:pointer}
       <button id="nameBtn">Nama pemain</button>
       <button id="saveBtn">Simpan</button>
       <button id="resetBtn">Mulai ulang</button>
+      <button id="sndBtn">Suara</button>
+      <button id="galBtn">Galeri ending</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="overlay" id="overlay"><div class="modal"><h2 id="endingTitle">Sebuah perjalanan</h2><p id="endingText"></p><button id="continueBtn">Lanjutkan</button></div></div>
+<div class="overlay" id="overlay"><div class="modal"><h2 id="endingTitle">Sebuah perjalanan</h2><p id="endingText"></p><button id="continueBtn">Lanjutkan</button><button id="shareBtn">Salin hasil</button></div></div>
+<div class="overlay" id="gallery"><div class="modal"><h2>Galeri Ending</h2><div id="galList"></div><button id="galClose">Tutup</button></div></div>
 <script>
 let playerName = "Arga";
-const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,day:1,job:false,home:false,vehicle:false,school:false,flags:{},scene:"prolog"};
+const initial = {money:450000,energy:78,hunger:72,mood:75,health:85,bond:50,day:1,job:false,home:false,vehicle:false,school:false,flags:{},scene:"prolog"};
 let state = {...initial,flags:{}};
 const people = {
  arga:{name:"Arga",emoji:"👨🏻",img:"arga",cls:""},
@@ -210,7 +215,7 @@ const scenes = {
  text:"Arga menunggu di depan ruang persalinan, menatap pintu yang tak kunjung terbuka. [next] Perawat keluar. 'Ibu dan bayinya selamat.' [next] Arga masuk dengan mata berkaca-kaca. Tanggung jawabnya terasa nyata.",
  note:"Putramu lahir. Namanya akan kalian pilih bersama.",choices:[
   {label:"Peluk Maya dan ucapkan terima kasih.",desc:"Maya merasa didukung.",next:"promise",effects:{mood:8}},
-  {label:"Berjanji akan menjaga masa depan bayimu.",desc:"Tekad baru tumbuh dalam dirimu.",next:"promise",effects:{mood:4,flags:{promise:true}}}
+  {label:"Berjanji akan menjaga masa depan bayimu.",desc:"Tekad baru tumbuh dalam dirimu.",next:"promise",effects:{mood:4,bond:6,flags:{promise:true}}}
  ]},
  promise:{image:"promise",chapter:"Prolog · Janji",title:"Janji Seorang Ayah",time:"Pagi pertama",speaker:"Arga",active:"arga",other:"maya",
  text:"Arga menatap wajah mungil itu. Ia teringat kontrakan sempit dan uang yang cepat habis. [next] Dulu ia selalu bilang, 'Nanti kalau ada rezeki.' Pagi ini, itu tak cukup lagi. [next] Ia berjanji: terus belajar, bekerja dengan benar, dan mau mendengar.",
@@ -222,19 +227,20 @@ const scenes = {
  text:"Tiga tahun berlalu. Nara berlarian di kontrakan kecil mereka. Atapnya bocor, tapi tawanya menghangatkan rumah. [next] Arga kerja di gudang. Maya menjual kue pesanan tetangga. Uang selalu pas-pasan. [next] Pagi ini, biaya kelompok bermain Nara naik.",
  note:"Mimpi kalian: kerja stabil, rumah, kendaraan, sekolah Nara.",choices:[
   {label:"Bicara soal anggaran dengan Maya.",desc:"Mood +5 · Membuka pilihan perencanaan.",next:"budget",effects:{mood:5,flags:{openTalk:true}}},
-  {label:"Ambil lembur sebanyak mungkin.",desc:"Peluang uang lebih besar, energi berkurang.",next:"overtime",effects:{money:150000,energy:-15,hunger:-8}},
+  {label:"Ambil lembur sebanyak mungkin.",desc:"Peluang uang lebih besar, energi berkurang.",next:"overtime",effects:{money:150000,energy:-15,hunger:-8,bond:-5}},
   {label:"Cari lowongan kerja yang lebih baik.",desc:"Membuka jalan karier baru.",next:"jobsearch",effects:{energy:-5,flags:{looking:true}}}
  ]},
  budget:{image:"budget",chapter:"Bab 1 · Keputusan",title:"Angka di Atas Meja",time:"Malam · Rumah kontrakan",speaker:"Maya",active:"maya",other:"arga",
  text:"Maya menulis penghasilan, kebutuhan, dan sisa uang di buku kecilnya. [next] 'Kita nggak harus punya semuanya sekarang, Mas. Aku cuma mau kita tahu arahnya.' [next] Arga sadar, ia tak perlu memikul semuanya sendirian.",choices:[
   {label:"Sisihkan Rp100.000 untuk tabungan rumah.",desc:"Tabungan bertambah disiplin.",next:"week",effects:{money:-100000,mood:5,flags:{saving:true}}},
   {label:"Pakai sebagian uang untuk ikut kursus.",desc:"Biaya sekarang, peluang lebih besar nanti.",next:"course",effects:{money:-75000,energy:-5,flags:{course:true}}},
-  {label:"Tunda dulu, ajak keluarga makan sederhana.",desc:"Mood keluarga naik, tabungan belum bertambah.",next:"week",effects:{money:-45000,mood:10,hunger:20}}
+  {label:"Tunda dulu, ajak keluarga makan sederhana.",desc:"Mood keluarga naik, tabungan belum bertambah.",next:"week",effects:{money:-45000,mood:10,hunger:20,bond:6}},
+  {label:"Ajak Nara bermain sebentar.",desc:"Waktu bersama Nara.",next:"week",effects:{mood:6,bond:8}}
  ]},
  overtime:{image:"overtime",chapter:"Bab 1 · Rutinitas",title:"Lembur yang Panjang",time:"Malam · Gudang",speaker:"Narasi",active:"arga",other:"maya",
  text:"Lembur menambah uang, tapi Arga makin lelah. Sering ia pulang saat Nara sudah tidur. [next] Maya mengirim foto Nara tertidur memeluk gambar keluarga. 'Nara nunggu Ayah.'",choices:[
-  {label:"Batasi lembur, sisihkan waktu untuk keluarga.",desc:"Mood dan energi pulih.",next:"week",effects:{energy:12,mood:10,flags:{familyTime:true}}},
-  {label:"Terus lembur demi tabungan.",desc:"Uang bertambah, energi dan mood turun.",next:"week",effects:{money:200000,energy:-18,mood:-8}}
+  {label:"Batasi lembur, sisihkan waktu untuk keluarga.",desc:"Mood dan energi pulih.",next:"week",effects:{energy:12,mood:10,bond:12,flags:{familyTime:true}}},
+  {label:"Terus lembur demi tabungan.",desc:"Uang bertambah, energi dan mood turun.",next:"week",effects:{money:200000,energy:-18,mood:-8,bond:-12,flags:{late:true}}}
  ]},
  jobsearch:{image:"jobsearch",chapter:"Bab 1 · Peluang",title:"Sebuah Lowongan",time:"Siang · Warung kopi",speaker:"Narasi",active:"arga",other:"bos",
  text:"Arga menemukan lowongan koordinator operasional. Gajinya lebih baik, tapi butuh pengalaman memimpin. [next] Pak Dimas, mantan atasannya, bersedia jadi referensi.",choices:[
@@ -263,7 +269,7 @@ const scenes = {
   {label:"Rayakan sederhana, susun target tabungan.",desc:"Uang bertambah dan keluarga tetap jadi prioritas.",next:"newjob",effects:{money:1200000,mood:12,job:true,flags:{newjob:true}}},
   {label:"Beli hadiah untuk diri sendiri.",desc:"Rayakan sekarang, tabungan berkurang.",next:"newjob",effects:{money:850000,mood:15,job:true,flags:{newjob:true}}}
  ]},
- newjob:{image:"newjob",chapter:"Bab 3 · Bertumbuh",title:"Belajar Menjadi Pemimpin",time:"Enam bulan kemudian",speaker:"Narasi",active:"arga",other:"bos",
+ newjob:{image:"newjob",chapter:"Bab 3 · Bertumbuh",title:"Belajar Menjadi Pemimpin",timed:true,time:"Enam bulan kemudian",speaker:"Narasi",active:"arga",other:"bos",
  text:"Kerja baru tidak mudah. Target ketat, tim berpengalaman. [next] Seorang anggota tim membuat kesalahan besar. Arga bisa mempermalukannya di depan semua orang. [next] Tapi ia ingat janjinya.",choices:[
   {label:"Bicara empat mata, cari solusi.",desc:"Reputasi pemimpin yang adil tumbuh.",next:"familygoal",effects:{mood:7,flags:{fairleader:true}}},
   {label:"Tegur keras di depan tim.",desc:"Target mungkin tercapai, hubungan bisa retak.",next:"familygoal",effects:{mood:-10,flags:{harsh:true}}}
@@ -271,7 +277,8 @@ const scenes = {
  week:{image:"week",chapter:"Bab 2 · Keseimbangan",title:"Hari-hari yang Bergerak",time:"Beberapa bulan kemudian",speaker:"Narasi",active:"maya",other:"arga",
  text:"Hari-hari berjalan dalam rutinitas: kerja, urus rumah, temani Nara. [next] Ada bulan tabungan naik. Ada bulan ban bocor atau Nara demam. [next] Kata Maya, hidup bukan lomba.",choices:[
   {label:"Ambil kerja sampingan kecil.",desc:"Penghasilan bertambah, energi sedikit berkurang.",next:"familygoal",effects:{money:250000,energy:-8,flags:{sidework:true}}},
-  {label:"Fokus pada kerja utama dan kesehatan.",desc:"Energi dan mood pulih.",next:"familygoal",effects:{energy:15,mood:7,health:5}}
+  {label:"Fokus pada kerja utama dan kesehatan.",desc:"Energi dan mood pulih.",next:"familygoal",effects:{energy:15,mood:7,health:5,bond:4}},
+  {label:"Temani Nara menggambar.",desc:"Waktu bersama Nara.",next:"familygoal",effects:{mood:6,energy:-3,bond:10,flags:{familyTime:true}}}
  ]},
  familygoal:{image:"familygoal",chapter:"Bab 3 · Masa Depan",title:"Mimpi yang Mulai Terlihat",time:"Nara berusia enam tahun",speaker:"Maya",active:"maya",other:"arga",
  text:"Nara menggambar rumah besar bertuliskan 'RUMAH KITA'. [next] Maya menempelnya dekat kalender. 'Kita harus pilih prioritas: rumah, kendaraan, atau sekolah Nara.'",choices:[
@@ -281,7 +288,7 @@ const scenes = {
  ]},
  school:{image:"school",chapter:"Bab 4 · Pendidikan",title:"Gerbang Sekolah",time:"Pagi · Pendaftaran",speaker:"Narasi",active:"arga",other:"bayi",
  text:"Mereka melihat sekolah yang direkomendasikan tetangga. Kelasnya terang, gurunya ramah, tapi biayanya lebih mahal. [next] Nara menggenggam tangan Arga. 'Ayah, aku boleh belajar menggambar di sini?'",choices:[
-  {label:"Daftar di sini, atur ulang pengeluaran.",desc:"Biaya bertambah, tujuan pendidikan tercapai.",next:"finale",effects:{money:-350000,mood:10,school:true}},
+  {label:"Daftar di sini, atur ulang pengeluaran.",desc:"Biaya bertambah, tujuan pendidikan tercapai.",next:"finale",effects:{money:-350000,mood:10,bond:6,school:true}},
   {label:"Pilih sekolah yang lebih terjangkau.",desc:"Tetap memberi pendidikan baik dengan anggaran seimbang.",next:"finale",effects:{money:-150000,mood:7,school:true}}
  ]},
  house:{image:"house",chapter:"Bab 4 · Tempat Pulang",title:"Kunci Rumah Pertama",time:"Akhir pekan · Perumahan",speaker:"Narasi",active:"arga",other:"maya",
@@ -305,17 +312,85 @@ const scenes = {
   {label:"Main lagi dari awal.",desc:"Perjalanan baru, keputusan baru.",next:"restart",effects:{}}
  ]}
 };
+
+Object.assign(scenes,{
+ ev_sick:{image:"",chapter:"Kejadian",title:"Tengah Malam",time:"Malam · Rumah",speaker:"Maya",active:"maya",other:"arga",timed:true,
+ text:"Nara demam tinggi dan menangis. Maya menatap Arga dengan cemas.",choices:[
+  {label:"Bawa Nara ke dokter sekarang.",desc:"",next:"__after",effects:{money:-150000,bond:8,energy:-6}},
+  {label:"Kompres dan pantau sampai pagi.",desc:"",next:"__after",effects:{money:-20000,bond:5,energy:-12}}]},
+ ev_car:{image:"",chapter:"Kejadian",title:"Motor Mogok",time:"Sore · Hujan",speaker:"Narasi",active:"arga",other:"maya",
+ text:"Motor mogok di tengah hujan. Nara menggigil di boncengan.",choices:[
+  {label:"Panggil bengkel sekarang.",desc:"",next:"__after",effects:{money:-120000,mood:-3}},
+  {label:"Dorong ke bengkel murah di ujung jalan.",desc:"",next:"__after",effects:{money:-40000,energy:-12,bond:3}}]},
+ ev_wedding:{image:"",chapter:"Kejadian",title:"Undangan",time:"Akhir pekan",speaker:"Narasi",active:"maya",other:"arga",
+ text:"Tetangga mengundang ke pesta pernikahan. Amplopnya tidak murah.",choices:[
+  {label:"Datang bersama keluarga.",desc:"",next:"__after",effects:{money:-50000,mood:8,bond:5}},
+  {label:"Titip salam dan tetap hemat.",desc:"",next:"__after",effects:{mood:-2}}]}
+});
+const EVS=["ev_sick","ev_car","ev_wedding"];
+function maybeEvent(c){
+ if(c.__ev||["finale","ending"].includes(state.scene)||state.day<3||Math.random()>.35)return;
+ state.evSeen=state.evSeen||[];
+ const left=EVS.filter(e=>!state.evSeen.includes(e));if(!left.length)return;
+ const e=left[Math.floor(Math.random()*left.length)];
+ state.evSeen.push(e);state.after=state.scene;state.scene=e;
+}
+// Pilihan yang bergema: kalimat tambahan setelah halaman pertama, tergantung keputusan lama
+const ECHO={
+ familygoal:[[x=>x.flags.late,"Gambar itu hanya berisi Ibu dan Nara. 'Ayah kan sibuk kerja,' katanya pelan."],[x=>x.flags.familyTime||x.bond>=70,"Di gambar itu, Nara menggandeng tangan Ayah dan Ibu."]],
+ school:[[x=>x.flags.harsh,"Arga teringat tegurannya yang keras di kantor. Ia tak mau Nara tumbuh dengan rasa takut."],[x=>x.flags.fairleader,"Arga ingat caranya memimpin tim: mendengar dulu. Ia ingin Nara tumbuh seperti itu."]],
+ house:[[x=>x.flags.saving,"Tabungan rutin sejak dulu mulai terasa hasilnya."]],
+ finale:[[x=>x.flags.late,"Ada malam-malam yang terlewat, dan Arga tahu itu."],[x=>x.bond>=70,"Nara sering tertawa bersamanya. Bagi Arga, itu sudah cukup."]]
+};
+// Suara: dibuat dari kode (tanpa file audio)
+let actx=null,master=null,sndOn=true,tmr=null,lastShare="";
+try{sndOn=localStorage.getItem("bfSnd")!=="0"}catch(e){}
+function sndLabel(){document.getElementById("sndBtn").textContent="Suara: "+(sndOn?"Nyala":"Mati")}
+function initAudio(){
+ if(actx||!sndOn)return;
+ try{
+  actx=new (window.AudioContext||window.webkitAudioContext)();master=actx.createGain();master.gain.value=0;master.connect(actx.destination);
+  [220,277.2,329.6].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),l=actx.createOscillator(),lg=actx.createGain();
+   o.type="sine";o.frequency.value=f;g.gain.value=.05;l.frequency.value=.07+i*.03;lg.gain.value=.03;
+   l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();l.start()});
+  master.gain.linearRampToValueAtTime(.6,actx.currentTime+3);
+ }catch(e){actx=null}
+}
+function tick(){
+ if(!actx||!sndOn)return;
+ const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+ o.type="triangle";o.frequency.value=520+Math.random()*80;g.gain.setValueAtTime(.015,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);
+ o.connect(g);g.connect(actx.destination);o.start();o.stop(t+.05);
+}
+document.addEventListener("pointerdown",()=>{initAudio();if(actx&&actx.state==="suspended")actx.resume()});
+// Ending
+const ENDS={present:["Ayah yang Selalu Hadir","Nara hafal langkahmu di depan pintu."],career:["Pengejar Karier","Karier naik, tapi ada waktu yang terlewat."],balanced:["Keluarga Seimbang","Mimpi terwujud tanpa kehilangan kehangatan."],long:["Perjalanan Masih Panjang","Belum sempurna, tapi kamu terus melangkah."]};
+const LETTERS={
+ present:"Ayah, kemarin aku gambar kita bertiga lagi. Aku suka kalau Ayah pulang dan kita main. Terima kasih sudah selalu ada. — Nara",
+ career:"Ayah, aku bangga Ayah kerja keras. Tapi kadang aku kangen. Besok pulang cepat ya? — Nara",
+ balanced:"Ayah, rumah kita sekarang hangat. Ayah capek, tapi tetap mau main denganku. Aku sayang Ayah. — Nara",
+ long:"Ayah, rumah kita belum besar, tapi aku merasa aman. Ayah nggak harus sempurna. Ayah cukup ada. — Nara"
+};
+function endingType(){
+ const w=["job","home","vehicle","school"].filter(k=>state[k]).length;
+ if(state.bond>=75)return"present";if(state.job&&state.bond<45)return"career";if(w>=3)return"balanced";return"long";
+}
+function unlockedEnds(){try{return JSON.parse(localStorage.getItem("bfEnd")||"[]")}catch(e){return[]}}
+function renderGallery(){
+ const u=unlockedEnds();
+ document.getElementById("galList").innerHTML=Object.entries(ENDS).map(([k,v])=>u.includes(k)?`<p>🏅 <b>${v[0]}</b><br>${v[1]}</p>`:`<p>🔒 ???</p>`).join("")+`<p>${u.length} dari ${Object.keys(ENDS).length} ending terbuka.</p>`;
+}
 function clamp(v){return Math.max(0,Math.min(100,v))}
 function money(v){return "Rp "+Math.max(0,v).toLocaleString("id-ID")}
 function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1900)}
 function apply(e={}){
- for(const k of ["money","energy","hunger","mood","health"]) if(e[k]!==undefined) state[k]+=e[k];
- ["energy","hunger","mood","health"].forEach(k=>state[k]=clamp(state[k]));
+ for(const k of ["money","energy","hunger","mood","health","bond"]) if(e[k]!==undefined) state[k]+=e[k];
+ ["energy","hunger","mood","health","bond"].forEach(k=>state[k]=clamp(state[k]));
  if(e.job)state.job=true;if(e.home)state.home=true;if(e.vehicle)state.vehicle=true;if(e.school)state.school=true;
  if(e.flags)Object.assign(state.flags,e.flags);
 }
 function renderStats(){
- const items=[["Energi","energy","⚡"],["Kenyang","hunger","🍲"],["Mood","mood","☀️"],["Kesehatan","health","♥"]];
+ const items=[["Energi","energy","⚡"],["Kenyang","hunger","🍲"],["Mood","mood","☀️"],["Kesehatan","health","♥"],["Kedekatan Nara","bond","🧒"]];
  document.getElementById("stats").innerHTML=items.map(([n,k,ic])=>`<div class="stat"><div class="stat-top"><span title="${n}"><i class="ic">${ic}</i><em class="nm"> ${n}</em></span><b>${state[k]}%</b></div><div class="track"><div class="fill" style="width:${state[k]}%;background:${state[k]<30?'#d07a7a':state[k]<55?'#d9a74f':'#4fb3a6'}"></div></div></div>`).join("");
  document.getElementById("cash").textContent=money(state.money);
  ["job","home","vehicle","school"].forEach(k=>{const el=document.getElementById("g"+k);el.classList.toggle("done",state[k]);el.querySelector(".dot").textContent=state[k]?"✓":({"job":"1","home":"2","vehicle":"3","school":"4"}[k])});
@@ -385,14 +460,16 @@ function startTyping(text,note){
  let i=0;
  const paint=()=>{el.innerHTML=esc(text.slice(0,i))+'<span class="rest">'+esc(text.slice(i))+'</span>'};
  paint();
- typer.timer=setInterval(()=>{i++;if(i>=text.length){finishTyping();return}paint()},24);
+ typer.timer=setInterval(()=>{i++;if(i>=text.length){finishTyping();return}if(i%3===0)tick();paint()},24);
 }
 let pageIdx=0,pageScene=null;
 // Teks scene dipecah jadi beberapa halaman: pakai penanda [next], atau tiap paragraf (baris kosong).
 function pagesOf(s){
  const parts=s.text.includes("[next]")?s.text.split("[next]"):s.text.split(/\n\s*\n/);
  const pages=parts.map(x=>x.trim()).filter(Boolean);
- return pages.length?pages:[s.text];
+ const out=pages.length?pages:[s.text];
+ const e=(ECHO[state.scene]||[]).filter(r=>r[0](state)).map(r=>r[1]);
+ return e.length?out.slice(0,1).concat(e,out.slice(1)):out;
 }
 function renderBadge(){
  const m=clamp(state.mood),col=m<30?"#d07a7a":m<55?"#d9a74f":"#5cc2b4";
@@ -415,6 +492,7 @@ function showCaption(s){
  c.classList.remove("show");void c.offsetWidth;c.classList.add("show");
 }
 function render(){
+ clearTimeout(tmr);
  renderStats();
  const s=scenes[state.scene];if(!s)return;
  if(pageScene!==state.scene){pageScene=state.scene;pageIdx=0;showCaption(s)}
@@ -457,6 +535,10 @@ function render(){
   b.innerHTML=`${bub}<strong>${c.label}</strong>`;
   b.addEventListener("click",()=>choose(c));box.appendChild(b);
  });
+ if(s.timed){
+  const tb=document.createElement("div");tb.innerHTML='<div class="tmsg">Pilih cepat!</div><div class="tbar"></div>';box.prepend(tb);
+  tmr=setTimeout(()=>{toast("Arga terdiam...");choose({label:"Diam",desc:"",next:s.choices[0].next,effects:{mood:-6,bond:-5}})},5000);
+ }
 }
 // Maju: halaman berikutnya, atau scene berikutnya jika tidak ada pilihan
 function advance(){
@@ -485,6 +567,8 @@ document.getElementById("badgeBtn").addEventListener("click",()=>document.getEle
 document.getElementById("sheetClose").addEventListener("click",()=>document.getElementById("sheet").classList.remove("show"));
 document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")e.currentTarget.classList.remove("show")});
 function choose(c){
+ clearTimeout(tmr);
+ if(c.next==="__after")c={...c,next:state.after,__ev:true};
  if(c.next==="restart"){reset();return}
  apply(c.effects||{});
  if(!state.traits)state.traits={family:0,ambition:0,discipline:0,empathy:0,caution:0};
@@ -496,7 +580,7 @@ function choose(c){
  if(words.match(/aman|tunda|hati-hati|jangka panjang|kesehatan/))state.traits.caution++;
  if(c.effects&&c.effects.traits)Object.entries(c.effects.traits).forEach(([k,v])=>state.traits[k]=(state.traits[k]||0)+v);
  if(c.next==="ending"){state.scene="ending";render();showEnding();return}
- state.scene=c.next;state.day++;
+ state.scene=c.next;state.day++;maybeEvent(c);
  // A light daily simulation: time passes, basic needs drift.
  if(state.day>3){state.hunger=clamp(state.hunger-2);state.energy=clamp(state.energy-1)}
  render();
@@ -519,10 +603,18 @@ function showEnding(){
   caution:"Kamu berhati-hati dan tak mudah tergoda hasil instan. Kamu memilih langkah aman dan berkelanjutan."
  };
  const lead=ranked[0]&&ranked[0][1]>0?personality[ranked[0][0]]:"Kamu masih mencari keseimbangan, dan itu wajar. Menjadi orang tua yang baik berarti terus belajar.";
- document.getElementById("endingTitle").textContent=wins.length>=3?"Banyak mimpi mulai terwujud":wins.length?"Langkah kecil yang berarti":"Perjalanan masih panjang";
- document.getElementById("endingText").textContent=`Keluargamu berhasil membangun ${achieved}. Sisa tabungan: ${money(state.money)}.\n\n${lead}\n\nIni bukan label mutlak. Kamu masih bisa berubah.`;
+ const t=endingType();
+ try{const u=unlockedEnds();if(!u.includes(t)){u.push(t);localStorage.setItem("bfEnd",JSON.stringify(u))}}catch(e){}
+ lastShare=`Aku jadi "${ENDS[t][0]}" di Be a Father. Tabungan akhir ${money(state.money)}. Coba mainkan: ${location.href}`;
+ document.getElementById("endingTitle").textContent=ENDS[t][0];
+ document.getElementById("endingText").textContent=`${ENDS[t][1]}\n\nKeluargamu membangun ${achieved}. Sisa tabungan: ${money(state.money)}.\n\n✉️ Surat dari Nara:\n"${LETTERS[t]}"\n\n${lead}`;
  document.getElementById("overlay").classList.add("show");
 }
+document.getElementById("shareBtn").onclick=async()=>{try{await navigator.clipboard.writeText(lastShare);toast("Hasil disalin. Tempel untuk dibagikan.")}catch(e){prompt("Salin teks ini:",lastShare)}};
+document.getElementById("galBtn").onclick=()=>{renderGallery();document.getElementById("gallery").classList.add("show")};
+document.getElementById("galClose").onclick=()=>document.getElementById("gallery").classList.remove("show");
+document.getElementById("sndBtn").onclick=()=>{sndOn=!sndOn;try{localStorage.setItem("bfSnd",sndOn?"1":"0")}catch(e){}if(sndOn){initAudio();if(actx){actx.resume();master.gain.value=.6}}else if(master)master.gain.value=0;sndLabel()};
+sndLabel();
 document.getElementById("continueBtn").onclick=()=>document.getElementById("overlay").classList.remove("show");
 document.getElementById("nameBtn").onclick=()=>{const entered=prompt("Siapa nama karakter utama? (Maksimal 24 karakter)",playerName);if(entered!==null){const clean=entered.trim().slice(0,24);if(clean){playerName=clean;document.getElementById("playerNameLabel").textContent=playerName;people.arga.name=playerName;render();setAvatar();try{localStorage.setItem("rumahUntukKitaName",playerName)}catch(e){}toast("Nama pemain diperbarui.")}}};
 document.getElementById("saveBtn").onclick=()=>{try{localStorage.setItem("rumahUntukKitaSave",JSON.stringify(state));localStorage.setItem("rumahUntukKitaName",playerName);toast("Progress tersimpan di perangkat ini.")}catch(e){toast("Penyimpanan tidak tersedia di browser ini.")}};
